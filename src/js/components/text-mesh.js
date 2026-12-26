@@ -1,6 +1,6 @@
-import CANNON from 'cannon'
+import * as CANNON from 'cannon-es'
 import * as THREE from 'three'
-import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js'
+import { TextGeometry } from 'three/addons/geometries/TextGeometry.js'
 
 import Experience from '../experience.js'
 import Float from './float.js'

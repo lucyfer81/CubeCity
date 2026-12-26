@@ -1,4 +1,4 @@
-import CANNON from 'cannon'
+import * as CANNON from 'cannon-es'
 
 import Experience from '../experience.js'
 
