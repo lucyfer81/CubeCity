@@ -94,7 +94,7 @@ onUnmounted(() => {
               {{ b.name[language] }}
             </div>
             <div class="text-xs text-center text-industrial-yellow">
-              <span class="text-xs">⚡</span>
+              <span class="text-xs">💰</span>
               <span class="tracking-widest">{{ b.levels[1].cost }}</span>
             </div>
           </div>
