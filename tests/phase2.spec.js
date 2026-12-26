@@ -44,3 +44,17 @@ test('vite-plugin-glsl 解析 shader 的 #include 并保留 three 运行时 chun
   expect(module).not.toContain('#include ../includes/')
   expect(module).toContain('#include <tonemapping_fragment>')
 })
+
+test('sources.js 用到的资源类型都有加载分支，且 resources.js 不含未使用的加载器', async () => {
+  const { default: sources } = await import('../src/js/sources.js')
+  const usedTypes = [...new Set(sources.map(source => source.type))].sort()
+  expect(usedTypes).toEqual(['cubeTexture', 'gltfModel', 'texture'])
+
+  const resources = read('src/js/utils/resources.js')
+  const handledTypes = [...resources.matchAll(/case '([^']+)':/g)].map(match => match[1]).sort()
+  expect(handledTypes).toEqual(usedTypes)
+
+  expect(resources).toMatch(/from 'three\/addons\/loaders\/GLTFLoader\.js'/)
+  expect(resources).not.toMatch(/loaders\/(?!GLTFLoader\.js)[A-Za-z0-9]+\.js'/)
+  expect(resources).not.toMatch(/gstatic\.com|unpkg\.com/)
+})
