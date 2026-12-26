@@ -58,3 +58,9 @@ test('sources.js 用到的资源类型都有加载分支，且 resources.js 不�
   expect(resources).not.toMatch(/loaders\/(?!GLTFLoader\.js)[A-Za-z0-9]+\.js'/)
   expect(resources).not.toMatch(/gstatic\.com|unpkg\.com/)
 })
+
+test('package.json 无幽灵 typescript，vue 使用带补丁位的范围版本', () => {
+  const pkg = JSON.parse(read('package.json'))
+  expect({ ...pkg.dependencies, ...pkg.devDependencies }).not.toHaveProperty('typescript')
+  expect(pkg.dependencies.vue).toMatch(/^\^3\.\d+\.\d+$/)
+})
