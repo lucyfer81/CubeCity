@@ -1,3 +1,6 @@
-last 3 versions
-> 0.2%
-not dead
+# 与 Vite 8 默认 build.target（baseline-widely-available，2026-01 基线）对齐
+chrome >= 111
+edge >= 111
+firefox >= 114
+safari >= 16.4
+ios_saf >= 16.4

@@ -25,7 +25,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@vitejs/plugin-legacy": "^5.4.1",
     "@vitejs/plugin-vue": "^5.2.4",
     "cannon-es": "^0.20.0",
     "countup.js": "^2.9.0",
