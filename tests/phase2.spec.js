@@ -26,3 +26,21 @@ test('vite.config.js 不含 partytown，也不依赖 __dirname', () => {
   expect(config).not.toMatch(/partytown|__dirname/)
   expect(config).toContain('import.meta.dirname')
 })
+
+test('Vite 8 提供 Oxc 转换 API（vite-plugin-glsl 1.6 在 Vite 8 下的执行路径）', async () => {
+  const vite = await import('vite')
+  expect(vite.version).toMatch(/^8\./)
+  expect(typeof vite.transformWithOxc).toBe('function')
+})
+
+test('vite-plugin-glsl 解析 shader 的 #include 并保留 three 运行时 chunk', async ({ request }) => {
+  // halftone/fragment.glsl 是唯一使用自定义 #include 的 shader，且未被任何 JS 引用，
+  // 需直接向 dev server 请求转换结果（?import 让 Vite 走模块转换，否则原样返回静态文件）
+  const response = await request.get('/src/shaders/halftone/fragment.glsl?import')
+  expect(response.ok()).toBe(true)
+  const module = await response.text()
+  expect(module).toContain('vec3 ambientLight(vec3 lightColor, float lightIntensity)')
+  expect(module).toContain('vec3 directionalLight(vec3 lightColor, float lightIntensity, vec3 normal')
+  expect(module).not.toContain('#include ../includes/')
+  expect(module).toContain('#include <tonemapping_fragment>')
+})

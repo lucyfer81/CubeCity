@@ -34,15 +34,30 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
+      testIgnore: /preview\.spec\.js/,
       use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      /* 生产构建 smoke：只跑 preview.spec.js，指向 vite preview */
+      name: 'preview-chromium',
+      testMatch: /preview\.spec\.js/,
+      use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:4173' },
     },
   ],
 
-  /* Run your local dev server before starting the tests */
-  webServer: {
-    command: 'pnpm dev',
-    url: 'http://localhost:3000',
-    reuseExistingServer: !process.env.CI,
-    timeout: 120 * 1000,
-  },
+  /* chromium 项目用 dev server；preview-chromium 项目每次先构建再预览，不复用已有服务 */
+  webServer: [
+    {
+      command: 'pnpm dev',
+      url: 'http://localhost:3000',
+      reuseExistingServer: !process.env.CI,
+      timeout: 120 * 1000,
+    },
+    {
+      command: 'pnpm build && pnpm preview --port 4173 --strictPort',
+      url: 'http://localhost:4173',
+      reuseExistingServer: false,
+      timeout: 180 * 1000,
+    },
+  ],
 })
