@@ -4,10 +4,6 @@
 import { SIZE } from '@/constants/constants.js'
 // 生成指定 size 的场景元数据
 export function generateMetadata(size = SIZE) {
-  function randomDirection() {
-    // 随机返回 0, 1, 2, 3
-    return Math.floor(Math.random() * 4)
-  }
   return Array.from({ length: size }, (_, y) =>
     Array.from({ length: size }, (_, x) => {
       // 统一遍历 SIZE x SIZE 区域，x/y 均为 0~15
