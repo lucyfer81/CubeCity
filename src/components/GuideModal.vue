@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-const _props = defineProps({
+defineProps({
   isVisible: {
     type: Boolean,
     default: false,

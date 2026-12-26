@@ -15,7 +15,7 @@ const _props = defineProps({
   currentMode: { type: String, required: true },
 })
 
-const _emit = defineEmits(['upgrade', 'repair', 'demolish'])
+defineEmits(['upgrade', 'repair', 'demolish'])
 const { t, locale } = useI18n()
 
 const nextLevelData = computed(() => {

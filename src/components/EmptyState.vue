@@ -2,7 +2,7 @@
 import { useI18n } from 'vue-i18n'
 // 只定义 props，不赋值变量
 
-const _props = defineProps({
+defineProps({
   currentMode: { type: String, required: true },
 })
 
