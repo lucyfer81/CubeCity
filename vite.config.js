@@ -1,6 +1,5 @@
 import path from 'node:path'
 
-import { partytownVite } from '@builder.io/partytown/utils'
 import vue from '@vitejs/plugin-vue'
 import glsl from 'vite-plugin-glsl'
 
@@ -17,13 +16,10 @@ export default {
   plugins: [
     vue(),
     glsl(),
-    partytownVite({
-      dest: path.join(__dirname, 'dist', '~partytown'),
-    }),
   ],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
 }

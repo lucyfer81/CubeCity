@@ -19,3 +19,10 @@ test('构建不再包含 legacy 插件，浏览器底线与 Vite 8 默认目标�
     expect(browserslist).toContain(floor)
   expect(browserslist).not.toMatch(/last \d+ versions|>\s*0\.\d+%/)
 })
+
+test('vite.config.js 不含 partytown，也不依赖 __dirname', () => {
+  expect(allDependencies()).not.toHaveProperty('@builder.io/partytown')
+  const config = read('vite.config.js')
+  expect(config).not.toMatch(/partytown|__dirname/)
+  expect(config).toContain('import.meta.dirname')
+})
