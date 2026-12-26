@@ -23,7 +23,7 @@ export default class Renderer {
     this.instance.toneMapping = THREE.ACESFilmicToneMapping
     this.instance.toneMappingExposure = 1
     this.instance.shadowMap.enabled = true
-    this.instance.shadowMap.type = THREE.PCFSoftShadowMap
+    this.instance.shadowMap.type = THREE.PCFShadowMap
     // 设置透明背景
     this.instance.setClearColor('#000000', 0)
     this.instance.setSize(this.sizes.width, this.sizes.height)

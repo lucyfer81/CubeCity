@@ -1,4 +1,4 @@
-import { DEG2RAD } from 'three/src/math/MathUtils.js'
+import * as THREE from 'three'
 import Experience from '../../../experience.js'
 import Building from '../building.js'
 
@@ -55,28 +55,28 @@ export default class Road extends Building {
     }
     else if (top && !bottom && left && right) { // 上、左、右
       resourceName = 'road3Way'
-      rotationY = 180 * DEG2RAD
+      rotationY = 180 * THREE.MathUtils.DEG2RAD
     }
     else if (top && bottom && !left && right) { // 上、下、右
       resourceName = 'road3Way'
-      rotationY = 90 * DEG2RAD
+      rotationY = 90 * THREE.MathUtils.DEG2RAD
     }
     else if (top && bottom && left && !right) { // 上、下、左
       resourceName = 'road3Way'
-      rotationY = 270 * DEG2RAD
+      rotationY = 270 * THREE.MathUtils.DEG2RAD
     }
     // 弯道
     else if (top && !bottom && left && !right) { // 上、左
       resourceName = 'roadBend'
-      rotationY = 180 * DEG2RAD
+      rotationY = 180 * THREE.MathUtils.DEG2RAD
     }
     else if (top && !bottom && !left && right) { // 上、右
       resourceName = 'roadBend'
-      rotationY = 90 * DEG2RAD
+      rotationY = 90 * THREE.MathUtils.DEG2RAD
     }
     else if (!top && bottom && left && !right) { // 下、左
       resourceName = 'roadBend'
-      rotationY = 270 * DEG2RAD
+      rotationY = 270 * THREE.MathUtils.DEG2RAD
     }
     else if (!top && bottom && !left && right) { // 下、右
       resourceName = 'roadBend'
@@ -89,7 +89,7 @@ export default class Road extends Building {
     }
     else if (!top && !bottom && left && right) { // 左、右
       resourceName = 'road'
-      rotationY = 90 * DEG2RAD
+      rotationY = 90 * THREE.MathUtils.DEG2RAD
     }
     // 断头路 (使用直线模型)
     else if (top && !bottom && !left && !right) { // 上
@@ -102,11 +102,11 @@ export default class Road extends Building {
     }
     else if (!top && !bottom && left && !right) { // 左
       resourceName = 'road'
-      rotationY = 90 * DEG2RAD // 旋转90度变为水平
+      rotationY = 90 * THREE.MathUtils.DEG2RAD // 旋转90度变为水平
     }
     else if (!top && !bottom && !left && right) { // 右
       resourceName = 'road'
-      rotationY = 90 * DEG2RAD
+      rotationY = 90 * THREE.MathUtils.DEG2RAD
     }
 
     const resource = this.resources.items[resourceName]

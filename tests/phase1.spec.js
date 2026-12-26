@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 import { expect, test } from '@playwright/test'
 
@@ -51,4 +52,40 @@ test('cannon 迁移只使用 cannon-es 命名空间导入', () => {
     expect(source, file).not.toMatch(/from ['"]cannon['"]/)
     expect(source, file).toContain('import * as CANNON from \'cannon-es\'')
   }
+})
+
+test('src 内 three 导入不使用 examples/jsm 或 src 深层路径', () => {
+  const files = readdirSync('src', { recursive: true })
+    .filter(file => /\.(?:js|vue)$/.test(String(file)))
+  expect(files.length).toBeGreaterThan(0)
+  for (const file of files) {
+    const source = readFileSync(join('src', String(file)), 'utf8')
+    expect(source, String(file)).not.toMatch(/from ['"]three\/(?:examples\/jsm|src)\//)
+  }
+})
+
+test('相邻道路刷新后的旋转为 90 度且无页面错误', async ({ page }) => {
+  const pageErrors = []
+  page.on('pageerror', err => pageErrors.push(err.message))
+  await page.addInitScript(() => localStorage.setItem('cubecity_first_visit', 'true'))
+  await page.goto('/')
+  await page.waitForLoadState('networkidle')
+
+  await page.evaluate(() => {
+    const store = document.querySelector('#app').__vue_app__.config.globalProperties.$pinia._s.get('gameState')
+    const road = { type: 'ground', building: 'road', direction: 0, level: 1 }
+    store.setTile(1, 1, road)
+    store.setTile(2, 1, road)
+  })
+  await expect.poll(() => page.evaluate(() =>
+    JSON.parse(localStorage.getItem('gameState') ?? 'null')?.metadata?.[2]?.[1]?.building ?? null,
+  )).toBe('road')
+
+  await page.reload()
+  await page.getByRole('button', { name: /Continue Last Game/i }).click()
+  await expect.poll(() => page.evaluate(() => {
+    const road = window.Experience?.world?.city?.getTile(1, 1)?.buildingInstance
+    return road?.mesh ? Math.abs(road.mesh.rotation.y - Math.PI / 2) < 1e-6 : null
+  }), { timeout: 15000 }).toBe(true)
+  expect(pageErrors).toEqual([])
 })

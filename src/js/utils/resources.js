@@ -1,13 +1,13 @@
 import * as THREE from 'three'
-import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
-import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js'
-import { FBXLoader } from 'three/examples/jsm/loaders/FBXLoader.js'
-import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js'
-import { OBJLoader } from 'three/examples/jsm/loaders/OBJLoader.js'
-import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
-import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js'
+import { EXRLoader } from 'three/addons/loaders/EXRLoader.js'
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js'
+import { FontLoader } from 'three/addons/loaders/FontLoader.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js'
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js'
+import { OBJLoader } from 'three/addons/loaders/OBJLoader.js'
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js'
 
 import Experience from '../experience.js'
 import EventEmitter from './event-emitter.js'
@@ -48,7 +48,7 @@ export default class Resources extends EventEmitter {
     this.loaders.fbxLoader = new FBXLoader()
     this.loaders.audioLoader = new THREE.AudioLoader()
     this.loaders.objLoader = new OBJLoader()
-    this.loaders.hdrTextureLoader = new RGBELoader()
+    this.loaders.hdrTextureLoader = new HDRLoader()
     this.loaders.svgLoader = new SVGLoader()
     this.loaders.exrLoader = new EXRLoader()
     this.loaders.ktx2Loader = new KTX2Loader()
