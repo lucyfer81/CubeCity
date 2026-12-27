@@ -58,7 +58,7 @@ function toggleContent() {
 <template>
   <div
     v-if="isVisible"
-    class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+    class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 flex items-center justify-center p-4"
     @click="closeModal"
   >
     <div
@@ -73,7 +73,7 @@ function toggleContent() {
         <div class="flex items-center space-x-3">
           <!-- 切换按钮 -->
           <button
-            class="px-3 py-1 rounded bg-industrial-green text-white font-bold shadow hover:bg-industrial-green/80 transition text-sm"
+            class="px-3 py-1 rounded-sm bg-industrial-green text-white font-bold shadow-sm hover:bg-industrial-green/80 transition text-sm"
             @click="toggleContent"
           >
             {{ showQuickReference ? (locale === 'zh' ? '📖 新手指南' : '📖 Guide') : (locale === 'zh' ? '📋 速查表' : '📋 Quick Ref  (Important)') }}
@@ -103,7 +103,7 @@ function toggleContent() {
       <div class="p-6 overflow-y-auto max-h-[calc(90vh-120px)] custom-scrollbar">
         <!-- 重要提示：建造需先修路 -->
         <div
-          class="mb-5 p-4 rounded border text-center shadow-industrial border-industrial-yellow text-white/80 bg-gray-800/60"
+          class="mb-5 p-4 rounded-sm border text-center shadow-industrial border-industrial-yellow text-white/80 bg-gray-800/60"
         >
           <div class="text-2xl md:text-3xl font-extrabold leading-snug">
             🚧 {{
@@ -130,7 +130,7 @@ function toggleContent() {
             <p class="text-sm leading-relaxed mb-3">
               {{ locale === 'zh' ? 'CubeCity 是一款以城市建设为核心的模拟经营游戏。你将从一块空地起步，逐步建造住宅、商业、工业、环境等多种建筑，合理布局道路，管理金币与人口，打造属于你的理想城市。' : 'CubeCity is a city-building simulation game where you start from an empty plot and gradually construct residential, commercial, industrial, and environmental buildings.' }}
             </p>
-            <div class="bg-gray-800/50 p-3 rounded">
+            <div class="bg-gray-800/50 p-3 rounded-sm">
               <h4 class="text-sm font-bold text-industrial-yellow mb-2 uppercase">
                 {{ locale === 'zh' ? '核心特色' : 'Core Features' }}:
               </h4>
@@ -148,7 +148,7 @@ function toggleContent() {
             <h3 class="text-lg font-bold text-industrial-accent uppercase tracking-wide mb-3 neon-text">
               2. 🚀 {{ locale === 'zh' ? '快速开始' : 'Quick Start' }}
             </h3>
-            <div class="bg-gray-800/50 p-3 rounded">
+            <div class="bg-gray-800/50 p-3 rounded-sm">
               <ol class="text-sm space-y-2 list-decimal list-inside">
                 <li>{{ locale === 'zh' ? '打开游戏，点击"开始新城市"' : 'Open the game and click "Start New City"' }}</li>
                 <li>{{ locale === 'zh' ? '你将获得一块16x16格的空地和初始金币 💰' : 'You will get a 16x16 plot and initial coins 💰' }}</li>
@@ -166,7 +166,7 @@ function toggleContent() {
 
             <div class="space-y-4">
               <!-- 建筑操作 -->
-              <div class="bg-gray-800/50 p-3 rounded">
+              <div class="bg-gray-800/50 p-3 rounded-sm">
                 <h4 class="text-sm font-bold text-industrial-yellow mb-2 uppercase">
                   {{ locale === 'zh' ? '建筑操作' : 'Building Operations' }}:
                 </h4>
@@ -180,7 +180,7 @@ function toggleContent() {
               </div>
 
               <!-- 快捷键 -->
-              <div class="bg-gray-800/50 p-3 rounded">
+              <div class="bg-gray-800/50 p-3 rounded-sm">
                 <h4 class="text-sm font-bold text-industrial-yellow mb-2 uppercase">
                   {{ locale === 'zh' ? '快捷键操作' : 'Keyboard Shortcuts' }}:
                 </h4>
@@ -193,7 +193,7 @@ function toggleContent() {
               </div>
 
               <!-- 模式切换 -->
-              <div class="bg-gray-800/50 p-3 rounded">
+              <div class="bg-gray-800/50 p-3 rounded-sm">
                 <h4 class="text-sm font-bold text-industrial-yellow mb-2 uppercase">
                   {{ locale === 'zh' ? '模式切换' : 'Mode Switching' }}:
                 </h4>
@@ -227,7 +227,7 @@ function toggleContent() {
 
             <div class="space-y-4">
               <!-- 建筑分类 -->
-              <div class="bg-gray-800/50 p-3 rounded">
+              <div class="bg-gray-800/50 p-3 rounded-sm">
                 <h4 class="text-sm font-bold text-industrial-yellow mb-2 uppercase">
                   {{ locale === 'zh' ? '建筑分类' : 'Building Categories' }}:
                 </h4>
@@ -275,7 +275,7 @@ function toggleContent() {
               </div>
 
               <!-- 建筑相互作用 -->
-              <div class="bg-gray-800/50 p-3 rounded">
+              <div class="bg-gray-800/50 p-3 rounded-sm">
                 <h4 class="text-sm font-bold text-industrial-yellow mb-2 uppercase">
                   {{ locale === 'zh' ? '建筑相互作用' : 'Building Interactions' }}:
                 </h4>
@@ -307,7 +307,7 @@ function toggleContent() {
               5. 💰 {{ locale === 'zh' ? '资源管理系统' : 'Resource Management' }}
             </h3>
 
-            <div class="bg-gray-800/50 p-3 rounded">
+            <div class="bg-gray-800/50 p-3 rounded-sm">
               <h4 class="text-sm font-bold text-industrial-yellow mb-2 uppercase">
                 {{ locale === 'zh' ? '主要资源' : 'Main Resources' }}:
               </h4>
@@ -338,7 +338,7 @@ function toggleContent() {
               6. 🎯 {{ locale === 'zh' ? '进阶技巧' : 'Advanced Tips' }}
             </h3>
 
-            <div class="bg-gray-800/50 p-3 rounded">
+            <div class="bg-gray-800/50 p-3 rounded-sm">
               <h4 class="text-sm font-bold text-industrial-yellow mb-2 uppercase">
                 {{ locale === 'zh' ? '布局策略' : 'Layout Strategy' }}:
               </h4>
@@ -359,7 +359,7 @@ function toggleContent() {
             </h3>
 
             <div class="space-y-3">
-              <div class="bg-gray-800/50 p-3 rounded">
+              <div class="bg-gray-800/50 p-3 rounded-sm">
                 <h4 class="text-sm font-bold text-industrial-yellow mb-1">
                   {{ locale === 'zh' ? 'Q：金币不够怎么办？' : 'Q: Not enough coins?' }}
                 </h4>
@@ -368,7 +368,7 @@ function toggleContent() {
                 </p>
               </div>
 
-              <div class="bg-gray-800/50 p-3 rounded">
+              <div class="bg-gray-800/50 p-3 rounded-sm">
                 <h4 class="text-sm font-bold text-industrial-yellow mb-1">
                   {{ locale === 'zh' ? 'Q：人口增长缓慢？' : 'Q: Slow population growth?' }}
                 </h4>
@@ -377,7 +377,7 @@ function toggleContent() {
                 </p>
               </div>
 
-              <div class="bg-gray-800/50 p-3 rounded">
+              <div class="bg-gray-800/50 p-3 rounded-sm">
                 <h4 class="text-sm font-bold text-industrial-yellow mb-1">
                   {{ locale === 'zh' ? 'Q：城市污染太高？' : 'Q: Too much pollution?' }}
                 </h4>
@@ -394,7 +394,7 @@ function toggleContent() {
               8. 💡 {{ locale === 'zh' ? '游戏小贴士' : 'Game Tips' }}
             </h3>
 
-            <div class="bg-gray-800/50 p-3 rounded">
+            <div class="bg-gray-800/50 p-3 rounded-sm">
               <ul class="text-sm space-y-2">
                 <li>🏗️ {{ locale === 'zh' ? '合理布局：住宅靠近公园、医院可提升满意度' : 'Reasonable layout: Houses near parks and hospitals increase satisfaction' }}</li>
                 <li>💰 {{ locale === 'zh' ? '资源平衡：保持人口、就业、金币、满意度、电力等多项资源的平衡' : 'Resource balance: Maintain balance of population, jobs, coins, satisfaction, power, etc.' }}</li>
@@ -419,7 +419,7 @@ function toggleContent() {
             </p>
 
             <!-- 住宅建筑相互作用 -->
-            <div class="bg-gray-800/50 p-4 rounded mb-4">
+            <div class="bg-gray-800/50 p-4 rounded-sm mb-4">
               <h4 class="text-sm font-bold text-industrial-green mb-3 uppercase">
                 🏠 {{ locale === 'zh' ? '住宅建筑相互作用' : 'Residential Building Interactions' }}
               </h4>
@@ -444,7 +444,7 @@ function toggleContent() {
             </div>
 
             <!-- 商业建筑相互作用 -->
-            <div class="bg-gray-800/50 p-4 rounded mb-4">
+            <div class="bg-gray-800/50 p-4 rounded-sm mb-4">
               <h4 class="text-sm font-bold text-industrial-green mb-3 uppercase">
                 🏬 {{ locale === 'zh' ? '商业建筑相互作用' : 'Commercial Building Interactions' }}
               </h4>
@@ -465,7 +465,7 @@ function toggleContent() {
             </div>
 
             <!-- 工业建筑相互作用 -->
-            <div class="bg-gray-800/50 p-4 rounded mb-4">
+            <div class="bg-gray-800/50 p-4 rounded-sm mb-4">
               <h4 class="text-sm font-bold text-industrial-green mb-3 uppercase">
                 🏭 {{ locale === 'zh' ? '工业建筑相互作用' : 'Industrial Building Interactions' }}
               </h4>
@@ -494,7 +494,7 @@ function toggleContent() {
             </div>
 
             <!-- 发电设施相互作用 -->
-            <div class="bg-gray-800/50 p-4 rounded mb-4">
+            <div class="bg-gray-800/50 p-4 rounded-sm mb-4">
               <h4 class="text-sm font-bold text-industrial-green mb-3 uppercase">
                 ⚡ {{ locale === 'zh' ? '发电设施相互作用' : 'Power Facility Interactions' }}
               </h4>
@@ -515,7 +515,7 @@ function toggleContent() {
             </div>
 
             <!-- 环境设施相互作用 -->
-            <div class="bg-gray-800/50 p-4 rounded mb-4">
+            <div class="bg-gray-800/50 p-4 rounded-sm mb-4">
               <h4 class="text-sm font-bold text-industrial-green mb-3 uppercase">
                 🌱 {{ locale === 'zh' ? '环境设施相互作用' : 'Environmental Facility Interactions' }}
               </h4>
@@ -540,7 +540,7 @@ function toggleContent() {
             </div>
 
             <!-- 使用提示 -->
-            <div class="bg-gray-800/50 p-4 rounded">
+            <div class="bg-gray-800/50 p-4 rounded-sm">
               <h4 class="text-sm font-bold text-industrial-yellow mb-2 uppercase">
                 💡 {{ locale === 'zh' ? '使用提示' : 'Usage Tips' }}
               </h4>

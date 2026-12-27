@@ -106,14 +106,14 @@ const systemStatusList = computed(() => [
         {{ t('dashboardFooter.achievements') }}
       </h3>
       <div class="space-y-2">
-        <div class="flex items-center justify-between bg-industrial-gray rounded p-2">
+        <div class="flex items-center justify-between bg-industrial-gray rounded-sm p-2">
           <div class="flex items-center space-x-2">
             <span class="text-industrial-yellow">🏆</span>
             <span class="text-xs text-gray-300 uppercase">{{ t('dashboardFooter.firstFactory') }}</span>
           </div>
           <div class="status-indicator status-online" />
         </div>
-        <div class="flex items-center justify-between bg-industrial-gray rounded p-2">
+        <div class="flex items-center justify-between bg-industrial-gray rounded-sm p-2">
           <div class="flex items-center space-x-2">
             <span class="text-gray-500">🏆</span>
             <span class="text-xs text-gray-500 uppercase">{{ t('dashboardFooter.industrialTycoon') }}</span>
@@ -142,7 +142,7 @@ const systemStatusList = computed(() => [
           class="flex items-center space-x-3"
         >
           <!-- 图标 -->
-          <div class="w-10 h-10 flex-shrink-0 rounded-full border border-orange-400/50 flex items-center justify-center">
+          <div class="w-10 h-10 shrink-0 rounded-full border border-orange-400/50 flex items-center justify-center">
             <!-- 电网图标 -->
             <svg
               v-if="item.key === 'powerGrid'"

@@ -7,7 +7,7 @@
 
 <template>
   <!-- 桌面端：使用 dvh 适配移动端动态地址栏变化 -->
-  <div class="game-container flex flex-col h-[100dvh] md:h-screen overflow-hidden">
+  <div class="game-container flex flex-col h-dvh md:h-screen overflow-hidden">
     <!-- 固定顶部：高度随内容调整 -->
     <header class="flex-none">
       <slot name="header" />

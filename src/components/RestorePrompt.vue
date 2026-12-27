@@ -59,8 +59,8 @@ function onReject() {
 </script>
 
 <template>
-  <div v-if="show" class="fixed inset-0 z-10 flex items-center justify-center bg-black bg-opacity-40">
-    <div class="bg-industrial-panel bg-black bg-opacity-70 rounded-xl shadow-industrial p-6 w-[90vw] max-w-lg mx-auto text-center">
+  <div v-if="show" class="fixed inset-0 z-10 flex items-center justify-center bg-black/40">
+    <div class="bg-industrial-panel bg-black/70 rounded-xl shadow-industrial p-6 w-[90vw] max-w-lg mx-auto text-center">
       <h3 class="text-xl font-bold text-industrial-accent uppercase tracking-wide mb-2">
         {{ t('restorePrompt.title') }}
       </h3>
@@ -83,7 +83,7 @@ function onReject() {
         <input
           v-model="enableMusic"
           type="checkbox"
-          class="w-4 h-4 text-industrial-blue bg-gray-700 border-gray-600 rounded focus:ring-industrial-blue focus:ring-2"
+          class="w-4 h-4 text-industrial-blue bg-gray-700 border-gray-600 rounded-sm focus:ring-industrial-blue focus:ring-2"
         >
         <span class="text-white/60 font-medium">
           {{ t('restorePrompt.musicHint') }}

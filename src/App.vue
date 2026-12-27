@@ -113,7 +113,7 @@ onUnmounted(() => {
             @contextmenu.prevent="gameState.setShowMapOverview(false)"
           >
             <button
-              class="absolute top-2 right-2 w-8 h-8 flex items-center justify-center rounded-full text-xl font-bold text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-150 focus:outline-none z-10"
+              class="absolute top-2 right-2 w-8 h-8 flex items-center justify-center rounded-full text-xl font-bold text-gray-300 hover:bg-gray-700 hover:text-white transition-colors duration-150 focus:outline-hidden z-10"
               aria-label="关闭地图总览"
               tabindex="0"
               @click="gameState.setShowMapOverview(false)"

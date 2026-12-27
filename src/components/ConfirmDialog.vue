@@ -71,7 +71,7 @@ function onCancel() {
 </script>
 
 <template>
-  <div v-if="show" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-60">
+  <div v-if="show" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60">
     <div class="relative bg-[#181c24] shadow-lg px-6 py-8 min-w-[320px] max-w-[90vw] w-[580px] border rounded-lg" :class="modeTheme.border">
       <!-- 标题 -->
       <h2 class="text-center text-[2rem] font-bold tracking-widest uppercase mb-1 select-none" :style="{ color: modeTheme.color, textShadow: `0 0 8px ${modeTheme.color}, 0 0 24px ${modeTheme.color}, 0 0 40px ${modeTheme.color}` }">
@@ -91,14 +91,14 @@ function onCancel() {
       <!-- 按钮区 -->
       <div class="flex justify-center gap-4">
         <button
-          class="w-36 py-2 text-lg font-bold rounded border-2 hover:text-white transition uppercase tracking-wider shadow-md"
+          class="w-36 py-2 text-lg font-bold rounded-sm border-2 hover:text-white transition uppercase tracking-wider shadow-md"
           :style="{ background: '#2c3440', color: modeTheme.color, borderColor: modeTheme.color }"
           @click="onConfirm"
         >
           {{ confirmText }}
         </button>
         <button
-          class="w-36 py-2 text-lg font-bold rounded border-2 hover:bg-white transition uppercase tracking-wider shadow-md"
+          class="w-36 py-2 text-lg font-bold rounded-sm border-2 hover:bg-white transition uppercase tracking-wider shadow-md"
           :style="{ background: modeTheme.color, color: '#fff', borderColor: modeTheme.color }"
           @click="onCancel"
         >

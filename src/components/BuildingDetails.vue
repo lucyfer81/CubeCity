@@ -85,7 +85,7 @@ function closeDrawer() {
 
   <!-- 移动端详情按钮 - 使用 Teleport 传送到 body -->
   <Teleport to="body">
-    <div class="fixed top-20 right-4 z-[100]">
+    <div class="fixed top-20 right-4 z-100">
       <Transition name="fade">
         <button
           v-if="selectedBuilding"
@@ -103,7 +103,7 @@ function closeDrawer() {
     <Transition name="slide-right">
       <div
         v-if="isDrawerOpen && selectedBuilding"
-        class="fixed top-0 right-0 bottom-0 w-[300px] z-[100] bg-[#1a1a1a]/98 backdrop-blur-lg border-l border-gray-600 flex flex-col md:hidden"
+        class="fixed top-0 right-0 bottom-0 w-[300px] z-100 bg-industrial-dark/98 backdrop-blur-lg border-l border-gray-600 flex flex-col md:hidden"
       >
         <!-- 抽屉头部 -->
         <div class="flex items-center justify-between px-4 py-3 border-b border-gray-700">
@@ -138,7 +138,7 @@ function closeDrawer() {
     <Transition name="fade">
       <div
         v-if="isDrawerOpen && selectedBuilding"
-        class="fixed inset-0 bg-black/60 z-[99] md:hidden"
+        class="fixed inset-0 bg-black/60 z-99 md:hidden"
         @click="closeDrawer"
       />
     </Transition>

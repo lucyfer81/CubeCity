@@ -1,6 +1,84 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/*
+ * 内容来源收敛为 src/ + index.html（等价 v3 的 content 配置）：v4 默认扫描整个项目根，
+ * 会把 docs/*.md、.cursor 规则里提到的类名（如 ROADMAP 统计的 "rounded 72、shadow 38"）当成候选
+ */
+@import 'tailwindcss' source('..');
+
+/* 等价 v3 的 darkMode: 'class'（当前模板尚未使用 dark: 变体，保留以便后续接入） */
+@custom-variant dark (&:is(.dark *));
+
+@source '../../index.html';
+
+/* i18n 文案内嵌的 HTML（如 <kbd class="...">）不在模板里，需显式注册为类名来源 */
+@source '../assets/i18n';
+
+/* GLSL 里的标识符（如 ring）不是类名 */
+@source not '../shaders';
+
+/* 静态设计 token（原 tailwind.config.cjs theme.extend） */
+@theme {
+  --color-industrial-dark: #1a1a1a;
+  --color-industrial-gray: #2d2d2d;
+  --color-industrial-light: #404040;
+  --color-industrial-accent: #ff6b35;
+  --color-industrial-blue: #4a9eff;
+  --color-industrial-green: #00d084;
+  --color-industrial-yellow: #ffb800;
+  --color-industrial-red: #ff4757;
+  --color-industrial-purple: #be29ec;
+  --color-industrial-orange: #ffa801;
+
+  --font-industrial: Orbitron, monospace, sans-serif;
+
+  --shadow-industrial:
+    0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --shadow-industrial-inset: inset 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+
+  /* v4 把 text-* 的默认行高从绝对 rem 改成无量纲比率（如 calc(1.25 / 0.875)），乘以 font-size 后带浮点误差，
+     Chrome 按 1/64px 量化时每个文本行矮 1/64px，顶栏/底栏累积后 canvas 落在非整数坐标（截图基线 440 → 441）。
+     这里恢复 v3 的绝对值，保持布局逐像素一致 */
+  --text-xs--line-height: 1rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl--line-height: 2rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl--line-height: 1;
+  --text-6xl--line-height: 1;
+  --text-7xl--line-height: 1;
+  --text-8xl--line-height: 1;
+  --text-9xl--line-height: 1;
+}
+
+/* 引用 :root 运行时变量的 token 必须 inline：utility 直接写 var(--primary)，按元素作用域解析 */
+@theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-tertiary: var(--tertiary);
+  --color-color: var(--color);
+  --color-accent-primary: var(--accent-primary);
+  --color-accent-primary-state: var(--accent-primary-state);
+}
+
+/* v3 → v4 的 Preflight 行为差异兜底（升级工具生成 + 手工补充） */
+@layer base {
+  /* v4 默认边框色改为 currentcolor，保留 v3 的 gray-200 默认值 */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* v4 的 Preflight 不再给 button 设 cursor: pointer，模板里多数 <button> 没写 cursor-pointer */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 :root {
   /*

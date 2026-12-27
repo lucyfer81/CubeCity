@@ -52,11 +52,11 @@ function tileTooltip(x, y, tile) {
     <div class="text-center text-base sm:text-lg font-bold text-white mb-2 select-none">
       M A P
     </div>
-    <div class="flex-1 w-full h-full aspect-square grid grid-cols-17 grid-rows-17 gap-[1px] bg-[#212121]  rounded-lg shadow-md overflow-hidden">
+    <div class="flex-1 w-full h-full aspect-square grid grid-cols-17 grid-rows-17 gap-px bg-[#212121]  rounded-lg shadow-md overflow-hidden">
       <template v-for="(row, x) in metadata" :key="x">
         <template v-for="(tile, y) in row" :key="y">
           <div
-            class="w-full h-full min-h-0 min-w-0 box-border flex items-center justify-center text-xs sm:text-base font-bold select-none relative transition-all duration-150 ease-out cursor-pointer rounded focus:outline-none group"
+            class="w-full h-full min-h-0 min-w-0 box-border flex items-center justify-center text-xs sm:text-base font-bold select-none relative transition-all duration-150 ease-out cursor-pointer rounded-sm focus:outline-hidden group"
             :class="tileClass(tile)"
             :title="tileTooltip(x, y, tile)"
             tabindex="0"

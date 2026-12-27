@@ -48,7 +48,7 @@ watch(() => gameState.currentMode, (newVal, oldVal) => {
 </script>
 
 <template>
-  <div class="absolute top-4 left-4 resource-display rounded px-3 py-1">
+  <div class="absolute top-4 left-4 resource-display rounded-sm px-3 py-1">
     <span class="text-xs text-gray-400 uppercase tracking-wide">MODE:</span>
     <span
       ref="modeSpan"

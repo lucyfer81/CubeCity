@@ -68,7 +68,7 @@ function showGuideModal() {
 </script>
 
 <template>
-  <header class="industrial-panel p-2 shadow-industrial z-[10] relative ">
+  <header class="industrial-panel p-2 shadow-industrial z-10 relative ">
     <div class="flex justify-between items-center ">
       <!-- 左侧资源信息 -->
       <div class="flex items-center space-x-6">
@@ -151,12 +151,12 @@ function showGuideModal() {
         <!-- 按钮区域 - 两列布局 -->
         <div class="grid grid-cols-3 gap-2">
           <!-- 第一行 -->
-          <button class="px-2 py-1 rounded bg-gray-700 text-white text-sm font-medium hover:bg-gray-600 transition" @click="toggleLang">
+          <button class="px-2 py-1 rounded-sm bg-gray-700 text-white text-sm font-medium hover:bg-gray-600 transition" @click="toggleLang">
             {{ language === 'zh' ? 'EN' : '中' }}
           </button>
 
           <button
-            class="px-3 col-span-2 py-1 rounded bg-industrial-green text-white text-sm font-bold shadow hover:bg-industrial-green/80 transition"
+            class="px-3 col-span-2 py-1 rounded-sm bg-industrial-green text-white text-sm font-bold shadow-sm hover:bg-industrial-green/80 transition"
             @click="toggleGuide"
           >
             📖 {{ language === 'zh' ? '指南' : 'Guide' }}
@@ -165,7 +165,7 @@ function showGuideModal() {
           <!-- 第二行 -->
           <div class="relative">
             <button
-              class="w-full px-2 py-1 rounded text-white text-sm font-bold shadow transition"
+              class="w-full px-2 py-1 rounded-sm text-white text-sm font-bold shadow-sm transition"
               :class="musicEnabled ? 'bg-industrial-blue hover:bg-industrial-blue/80' : 'bg-gray-600 hover:bg-gray-500'"
               :title="musicEnabled ? $t('topbar.music.pauseMusic') : $t('topbar.music.playMusic')"
               @click="toggleMusic"
@@ -178,7 +178,7 @@ function showGuideModal() {
             <!-- 音量滑块 tooltip -->
             <div
               v-if="showVolumeSlider"
-              class="absolute bottom-full left-1/2 transform -translate-x-1/2  p-3 bg-gray-800 rounded shadow-lg border border-gray-600 z-20 min-w-max"
+              class="absolute bottom-full left-1/2 transform -translate-x-1/2  p-3 bg-gray-800 rounded-sm shadow-lg border border-gray-600 z-20 min-w-max"
               @mouseenter="showVolumeSlider = true"
               @mouseleave="showVolumeSlider = false"
             >
@@ -202,7 +202,7 @@ function showGuideModal() {
           </div>
 
           <button
-            class="px-3 col-span-2 py-1 rounded bg-industrial-accent text-white text-sm font-bold shadow hover:bg-industrial-accent/80 transition"
+            class="px-3 col-span-2 py-1 rounded-sm bg-industrial-accent text-white text-sm font-bold shadow-sm hover:bg-industrial-accent/80 transition"
             @click="toggleMapOverview"
           >
             {{ language === 'zh' ? (showMapOverview ? '🗺️ 隐藏' : '🗺️ 地图') : (showMapOverview ? '🗺️ Hide' : '🗺️ Map') }}

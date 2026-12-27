@@ -84,7 +84,7 @@ const upgradeImprovements = computed(() => {
     </div>
     <div class="space-y-4">
       <!-- 状态区块 -->
-      <div class="resource-display rounded p-3">
+      <div class="resource-display rounded-sm p-3">
         <div class="flex justify-between items-center mb-2">
           <span class="text-sm text-gray-400 uppercase tracking-wide">{{ t('buildingDetails.status') }}</span>
           <div class="flex items-center space-x-2">
@@ -98,7 +98,7 @@ const upgradeImprovements = computed(() => {
         </div>
       </div>
       <!-- 产出/用电/就业/人口等区块 -->
-      <div class="resource-display rounded p-3">
+      <div class="resource-display rounded-sm p-3">
         <div class="text-sm text-gray-400 uppercase tracking-wide mb-1">
           {{ t('buildingDetails.production') }}
         </div>
@@ -132,7 +132,7 @@ const upgradeImprovements = computed(() => {
         </div>
       </div>
       <!-- 维护区块 -->
-      <div class="resource-display rounded p-3">
+      <div class="resource-display rounded-sm p-3">
         <div class="text-sm text-gray-400 uppercase tracking-wide mb-2">
           {{ t('buildingDetails.maintenance') }}
         </div>
@@ -146,7 +146,7 @@ const upgradeImprovements = computed(() => {
         </div>
       </div>
       <!-- 升级信息区块 -->
-      <div v-if="currentMode === 'select'" class="resource-display rounded p-3">
+      <div v-if="currentMode === 'select'" class="resource-display rounded-sm p-3">
         <div class="text-sm text-gray-400 uppercase tracking-wide mb-2">
           {{ t('buildingDetails.upgradeInfo') }}
         </div>
@@ -183,7 +183,7 @@ const upgradeImprovements = computed(() => {
         </div>
       </div>
       <!-- 建筑所在 Tile 位置 区块 -->
-      <div v-if="currentMode === 'select'" class="resource-display rounded p-3">
+      <div v-if="currentMode === 'select'" class="resource-display rounded-sm p-3">
         <div class="text-sm text-gray-400 uppercase tracking-wide mb-2">
           {{ t('buildingDetails.tile') }}
         </div>

@@ -72,7 +72,7 @@ onUnmounted(() => {
 
 <template>
   <!-- 桌面端侧边栏 (md 及以上显示) -->
-  <aside class="hidden md:block industrial-panel shadow-industrial overflow-y-auto relative z-[10] custom-scrollbar">
+  <aside class="hidden md:block industrial-panel shadow-industrial overflow-y-auto relative z-10 custom-scrollbar">
     <div class="p-4">
       <h2 class="text-lg font-bold text-industrial-accent uppercase tracking-wide mb-4 border-b border-gray-600 pb-2">
         <span class="neon-text">{{ $t('buildingSidebar.constructionUnits') }}</span>
@@ -133,7 +133,7 @@ onUnmounted(() => {
 
   <!-- 移动端浮动按钮 - 使用 Teleport 传送到 body -->
   <Teleport to="body">
-    <div class="fixed bottom-24 left-4 z-[100]">
+    <div class="fixed bottom-24 left-4 z-100">
       <button
         class="w-14 h-14 rounded-full shadow-lg flex flex-col items-center justify-center active:scale-90 transition-transform md:hidden"
         :class="isDrawerOpen ? 'bg-orange-600' : 'bg-orange-500 hover:bg-orange-400'"
@@ -149,7 +149,7 @@ onUnmounted(() => {
     <Transition name="slide-up">
       <div
         v-if="isDrawerOpen"
-        class="fixed inset-x-0 bottom-0 z-[100] bg-[#1a1a1a]/98 backdrop-blur-lg border-t border-gray-600 max-h-[75vh] flex flex-col md:hidden"
+        class="fixed inset-x-0 bottom-0 z-100 bg-industrial-dark/98 backdrop-blur-lg border-t border-gray-600 max-h-[75vh] flex flex-col md:hidden"
       >
         <!-- 抽屉头部 -->
         <div class="flex items-center justify-between px-4 py-3 border-b border-gray-700">
@@ -246,7 +246,7 @@ onUnmounted(() => {
     <Transition name="fade">
       <div
         v-if="isDrawerOpen"
-        class="fixed inset-0 bg-black/60 z-[99] md:hidden"
+        class="fixed inset-0 bg-black/60 z-99 md:hidden"
         @click="closeDrawer"
       />
     </Transition>

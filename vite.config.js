@@ -1,5 +1,6 @@
 import path from 'node:path'
 
+import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import glsl from 'vite-plugin-glsl'
 
@@ -14,6 +15,7 @@ export default {
     port: PORT,
   },
   plugins: [
+    tailwindcss(),
     vue(),
     glsl(),
   ],
