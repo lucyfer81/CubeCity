@@ -38,9 +38,9 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
     {
-      /* 生产构建 smoke：只跑 preview.spec.js，指向 vite preview */
+      /* 生产构建：验证 smoke 和旧存档恢复 */
       name: 'preview-chromium',
-      testMatch: /preview\.spec\.js/,
+      testMatch: /(?:preview|legacy-save)\.spec\.js/,
       use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:4173' },
     },
   ],
