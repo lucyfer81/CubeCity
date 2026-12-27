@@ -8,8 +8,8 @@ import zh from './assets/i18n/zh.json'
 import { useGameState } from './stores/useGameState.js'
 import './css/fonts.css'
 import './css/global.css'
-import './scss/global.scss'
-import './scss/index.scss'
+import './css/typography.css'
+import './css/industrial.css'
 
 const app = createApp(App)
 const pinia = createPinia()

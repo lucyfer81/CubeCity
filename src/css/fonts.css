@@ -1,5 +1,5 @@
 /* 自托管 Orbitron 可变字体（wght 400–900，latin 切片，来源 Google Fonts v35）
-   中文与未覆盖字形经后备字体渲染（global.scss 的 * { font-family } 链路不变） */
+   中文与未覆盖字形经后备字体渲染（typography.css 的 * { font-family } 链路不变） */
 @font-face {
   font-family: 'Orbitron';
   font-style: normal;
