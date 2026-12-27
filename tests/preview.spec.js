@@ -27,7 +27,7 @@ test('生产构建：打开页面 → 建造建筑 → 刷新后存档恢复，�
   await page.waitForLoadState('networkidle')
   await page.waitForTimeout(2000)
 
-  // Tailwind 3 经 postcss.config.cjs 生成、再由 Lightning CSS 压缩后，工具类仍是正确的计算样式
+  // Tailwind 4 经 @tailwindcss/vite 生成、再由 Lightning CSS 按 browserslist 压缩降级后，工具类仍是正确的计算样式
   await expect(page.locator('.building-card-industrial .text-industrial-yellow').first())
     .toHaveCSS('color', 'rgb(255, 184, 0)')
 
