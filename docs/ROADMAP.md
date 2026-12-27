@@ -1,7 +1,7 @@
 # Fork 技术栈升级与功能开发路线图
 
 > by: lucyfer81
-> 日期: 2026-12-26（同日修订：移动端 cherry-pick 前置到 Tailwind 4 之前；补 glsl 插件连带升级、`resources.js` 死 loader、smoke 加强项）；2026-12-27：阶段 2.5 改为精确取文件，见 §3.2
+> 日期: 2026-12-26（同日修订：移动端 cherry-pick 前置到 Tailwind 4 之前；补 glsl 插件连带升级、`resources.js` 死 loader、smoke 加强项）；2026-12-27：阶段 2.5 改为精确取文件，见 §3.2；阶段 3 已执行，升级工具未覆盖的项与行高亚像素问题见 §5 阶段 3
 > 基线: fork 自 hexianWeb/CubeCity @ 0191f51（2025-10-28，上游已停更）
 
 ## 1. 背景与结论
@@ -130,6 +130,17 @@
 - 手工收尾：`tailwind.config.cjs` 中引用 CSS 变量的颜色（`primary` / `secondary` / `tertiary` / `accent-primary`）迁到 `@theme inline`；删除 `postcss.config.cjs` 中的 `tailwindcss/nesting` 与 `autoprefixer`（v4 内置）
 - 注意 v4 浏览器底线为 Safari 16.4+ / Chrome 111+ / Firefox 128+，若移动端目标含更旧 iOS 需在此时决策
 
+**实际执行（2026-12-27）**——升级工具只覆盖了"类名重写 + 配置迁 CSS + prettier 插件升级"，下面这些是靠对比升级前后构建产物的 class 选择器集合、逐像素测量布局才揭出来的：
+
+- 工具未做、须手工：`postcss.config.cjs` 含 `require()` 动态写法不能自动迁移；`@tailwindcss/vite` 未自动安装；`bg-opacity-*`（3 处）未合并成 `bg-black/60` 写法——v4 已无此类，不修则确认/恢复弹窗的遮罩变成不透明纯黑
+- **v4 行高亚像素偏移**：`text-sm` 等的默认行高从绝对值 `1.25rem` 改为无量纲比率 `calc(1.25 / 0.875)`，乘 font-size 后带浮点误差，Chrome 按 1/64px 量化时每个文本行矮 1/64px，顶栏/底栏累积后 canvas 落在非整数坐标，smoke 截图基线 440 → 441px。在 `@theme` 里把 `--text-*--line-height` 恢复为 v3 的绝对值后逐像素一致
+- 内容来源：v4 默认扫描整个项目根，`docs/*.md`、`.cursor` 规则里提到的类名（本文件 §4 统计的"rounded 72、shadow 38"）全成了候选。改为 `@import 'tailwindcss' source('..')` + `@source '../../index.html'`，精确等价 v3 的 `content`；另加 `@source not '../shaders'`
+- i18n 文案内嵌的 `<kbd class="...">`：v3 下 JSON 不在 `content` 里，`px-1.5` / `bg-blue-500` / `text-[#ff4402]` 等从未生成（存量缺陷），只有碰巧别处也用到的 `rounded` 生效，而 v4 又没有裸 `rounded`。显式 `@source '../assets/i18n'` 并把文案里的 `rounded` 改为 `rounded-sm`，两者一并修好
+- postcss 链整删（比计划多删 `postcss-import` / `cssnano`）：前者 Vite 内置同功能且项目无 `@import`，后者在 dev 下把 CSS 压成单行、对 v4 的 `calc(infinity * 1px)` 报词法错误，生产压缩已由 Vite 8 的 Lightning CSS 承担；`autoprefixer` / `cssnano` / `postcss-import` / `postcss` 四个依赖一并移除
+- Preflight 差异兜底（`@layer base`）：v4 不再给 `button` 设 `cursor: pointer`（23 个按钮仅 5 个带 `cursor-pointer`）；默认边框色改为 `currentcolor`，工具生成的 gray-200 兼容块保留
+- 浏览器底线：`.browserslistrc` 的 `firefox >= 114` 低于 v4 底线 128（v4 依赖 `@property`，Lightning CSS 无法降级），改为 `>= 128`；`safari` / `ios_saf >= 16.4` 已满足，移动端目标无需调整
+- 钉子：`tests/phase3.spec.js`（依赖与文件、`@theme` / `@theme inline` 结构、行高覆盖、已删类名、来源配置、dev 产物）；smoke 截图基线不变
+
 ### 阶段 4：玩法开发（正餐，按序）
 
 1. **#38 + 道路连通性**：拆路复检 + 建筑产出与邻路挂钩（bug 修复即玩法地基；规则先定再写，见 3.1）
@@ -176,5 +187,5 @@ pnpm lint:fix         # 代码风格
 | 阶段 1 | three/cannon 升级后核对 `新手开发指南.md`、`TD.md` 中的引擎与阴影 API 描述 | ✅ 已执行（2026-12-26） |
 | 阶段 2 | 更新 `新手开发指南.md` 构建章节（Vite 8、glsl 插件、legacy/partytown/死 loader/幽灵 TS 移除） | ✅ 已执行（2026-12-26） |
 | 阶段 2.5 | `PRD.md` 移动端状态回写为实际完成度 | ✅ 已执行（2026-12-27）|
-| 阶段 3 | 更新 Tailwind 4 相关描述（CSS-first 配置方式变更） | 待办 |
+| 阶段 3 | 更新 Tailwind 4 相关描述（CSS-first 配置方式变更）：`新手开发指南.md` 技术栈表、`@apply` 示例补 `@reference`；本文件 §5 补实际执行记录 | ✅ 已执行（2026-12-27） |
 | 阶段 4 | 新玩法落地后回写 `PRD.md` 功能状态与 `TD.md` 设计实现情况 | 待办 |
