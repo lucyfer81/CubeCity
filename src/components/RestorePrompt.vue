@@ -60,7 +60,7 @@ function onReject() {
 
 <template>
   <div v-if="show" class="fixed inset-0 z-10 flex items-center justify-center bg-black/40">
-    <div class="bg-industrial-panel bg-black/70 rounded-xl shadow-industrial p-6 w-[90vw] max-w-lg mx-auto text-center">
+    <div class="industrial-panel rounded-xl shadow-industrial p-6 w-[90vw] max-w-lg mx-auto text-center">
       <h3 class="text-xl font-bold text-industrial-accent uppercase tracking-wide mb-2">
         {{ t('restorePrompt.title') }}
       </h3>
@@ -72,7 +72,7 @@ function onReject() {
         <button class="industrial-button w-full text-white font-bold py-3 px-4 text-sm uppercase tracking-wide" @click="onAccept">
           {{ t('restorePrompt.continueButton') }}
         </button>
-        <button class=" w-full text-white font-bold py-3 px-4 text-sm uppercase tracking-wide bg-industrial-red hover:bg-red-700" @click="onReject">
+        <button class="w-full text-white font-bold py-3 px-4 text-sm uppercase tracking-wide bg-industrial-red hover:bg-red-700" @click="onReject">
           {{ t('restorePrompt.newGameButton') }}
         </button>
       </div>
