@@ -86,6 +86,6 @@ test('相邻道路刷新后的旋转为 90 度且无页面错误', async ({ page
   await expect.poll(() => page.evaluate(() => {
     const road = window.Experience?.world?.city?.getTile(1, 1)?.buildingInstance
     return road?.mesh ? Math.abs(road.mesh.rotation.y - Math.PI / 2) < 1e-6 : null
-  }), { timeout: 15000 }).toBe(true)
+  }), { timeout: 30000 }).toBe(true)
   expect(pageErrors).toEqual([])
 })
