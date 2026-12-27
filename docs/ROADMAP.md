@@ -1,7 +1,7 @@
 # Fork 技术栈升级与功能开发路线图
 
 > by: lucyfer81
-> 日期: 2026-12-26（同日修订：移动端 cherry-pick 前置到 Tailwind 4 之前；补 glsl 插件连带升级、`resources.js` 死 loader、smoke 加强项）
+> 日期: 2026-12-26（同日修订：移动端 cherry-pick 前置到 Tailwind 4 之前；补 glsl 插件连带升级、`resources.js` 死 loader、smoke 加强项）；2026-12-27：阶段 2.5 改为精确取文件，见 §3.2
 > 基线: fork 自 hexianWeb/CubeCity @ 0191f51（2025-10-28，上游已停更）
 
 ## 1. 背景与结论
@@ -61,7 +61,7 @@
 | --- | --- | --- |
 | #14 | 动态事件系统（经济危机、移民潮、能源短缺等） | 作者 roadmap 首位（TD.md） |
 | #12 | 动态经济 + 失败条件（连续负债/人口归零/污染爆表） | 同上 |
-| #35 + #31 | 移动端适配（呼声最高） | `wendao2004/CubeCity` 的 `mobile-style` 分支**基于 `0191f51`、与本仓库基线完全同源**，仅多 3 个 commit（2026-05-09）、23 个文件；改动几乎全在 `TopBar` / `BuildingSidebar` / `DashboardFooter` / `GuideModal` / `AppLayout.vue` 与 `global.css`，js 仅微调。**可 cherry-pick 而非参考**，但须排除它带进来的 `package-lock.json`（+13930 行）与 `yarn.lock` 重写，并剥离 `AudioManager.vue` 的 uniapp 桥接（`isUniApp` 等）。时机见阶段 2.5 |
+| #35 + #31 | 移动端适配（呼声最高） | `wendao2004/CubeCity` 的 `mobile-style` 分支**基于 `0191f51`、与本仓库基线完全同源**，仅多 3 个 commit（2026-05-09）、23 个文件；改动几乎全在 `TopBar` / `BuildingSidebar` / `DashboardFooter` / `GuideModal` / `AppLayout.vue` 与 `global.css`，js 仅微调。**逐文件核查后只有 `AppLayout` / `BuildingSidebar` / `BuildingDetails` 做了真正的 `md:` 双布局，可整文件取入**；`TopBar` / `DashboardFooter` / `GuideModal` 是替换式重写（0 个 `md:`，TopBar 丢 i18n、音量滑块、地图入口），`AudioManager.vue` / `resources.js` 是 uniapp 桥接，`2ab2ad8` 全部是画质降级，均不可直接进。见 `docs/superpowers/plans/2026-12-27-phase-2-5-mobile-layout.md` |
 | #25 | 风电样条线特效 | 纯视觉增强，项目已有 shader 基础（`src/shaders/`） |
 | #19 | Pinia store 分层重构 | 内部工程优化，非用户价值 |
 
@@ -117,12 +117,12 @@
 - `vite.config.js` 的 `__dirname` 改 `import.meta.dirname`（ESM 配置更规范，Node ≥20.11）
 - 顺手清理：砍 legacy 插件 + 收紧 browserslist、删 partytown、删幽灵 typescript、`"vue"` 版本 spec 修正、**精简 `resources.js` 死 loader**（只留 GLTF + CubeTexture + Texture）
 
-### 阶段 2.5：合入移动端适配（半天，须在 Tailwind 4 之前）
+### 阶段 2.5：合入移动端布局骨架（半天，须在 Tailwind 4 之前）
 
-- `git cherry-pick -n` wendao2004/CubeCity `mobile-style` 的 3 个 commit（按序 `329bd04` → `bdb99c9` → `2ab2ad8`，均基于 `0191f51`，与本仓库无分叉）
-- 落地前清理：删掉它带进来的 `package-lock.json`（+13930 行）与 `yarn.lock` 改动（本项目定 pnpm）；剥离 `AudioManager.vue` 的 uniapp 桥接（`isUniApp`、uniapp 音频上下文），只保留浏览器路径
-- `renderer.js` / `camera.js` / `resources.js` 等几处 js 改动若与阶段 1/2 冲突，取本仓库版本，按需从 mobile 侧补触屏相关逻辑
-- 跑 smoke 确认桌面端不回退。此时触屏只有 `imouse.js` 的 touchstart/touchmove 坐标映射，hover 驱动的建筑预览/高亮在触屏仍缺，两步点选交互留到阶段 4
+- 不用 `cherry-pick`，用 `git checkout 2ab2ad8 -- <path>` 精确取入 `AppLayout.vue`、`BuildingSidebar.vue`、`BuildingDetails.vue` + `app.webmanifest` + `interactor/utils.js`；`index.html` 只取 viewport 禁缩放与 meta 文案（保留 Google Fonts），`global.css` 只取 `-webkit-tap-highlight-color` 与 `-webkit-overflow-scrolling`
+- 不进：`TopBar` / `DashboardFooter` / `GuideModal`（替换式重写）、`App.vue` / `useGameState.js`、`AudioManager.vue` / `resources.js`（uniapp）、`2ab2ad8` 全部 js（画质降级）、两个 lockfile
+- 桌面零回退由 `tests/mobile-layout.spec.js` 源码约束 + smoke 追加的桌面布局断言 + 截图基线不变钉住；移动端 390×844 有视口测试
+- TopBar / 底栏 / 指南弹窗的移动端布局、两步点选交互、canvas 的 `touch-action: none`、字体自托管，留到阶段 4 第 3 项
 
 ### 阶段 3：样式层升级（1 天）
 
@@ -134,7 +134,7 @@
 
 1. **#38 + 道路连通性**：拆路复检 + 建筑产出与邻路挂钩（bug 修复即玩法地基；规则先定再写，见 3.1）
 2. **#14 事件系统**：随机事件卡，与现有设施强耦合。设计时把现有 `outputFactor` 字段定为事件的统一作用点，给第 5 项的动态经济预留接口
-3. **移动端交互补完**：阶段 2.5 已合入布局样式，这里补触屏交互——hover 驱动的建筑预览/高亮改为两步点选（首次点选显示预览，再次点确认），检查 `OrbitControls` 触摸手势与 UI 层的冲突
+3. **移动端交互补完**：阶段 2.5 已合入侧栏/详情的双布局与浮动按钮抽屉；这里补 (a) `TopBar` / `DashboardFooter` / `GuideModal` 的移动端布局（参考 `git show 2ab2ad8:src/components/<文件>`，须保留桌面分支、i18n、音量滑块、地图入口），(b) hover 驱动的建筑预览/高亮改为两步点选，(c) `GameCanvas.vue` 的 `<canvas>` 加 `touch-action: none`（iOS 忽略 `user-scalable=no`），(d) `OrbitControls` 触摸手势与 UI 层冲突，(e) 是否自托管 Orbitron
 4. **视觉三件套**：Bloom 后期处理链（当前最大空白，卡通风格提升最明显）→ 昼夜循环（`gameDay` 接太阳角度）→ #25 风电样条线。Bloom 两个已知坑：renderer 用了 `alpha: true` + `setClearColor(0)` 透明背景，`EffectComposer` 默认 render target 不保留 alpha，需自建带 alpha 的 `WebGLRenderTarget`；5 个自定义 shader 都 `#include <tonemapping_fragment>` / `<colorspace_fragment>`，接入后期链后须交给 `OutputPass`，否则双重 tone mapping
 5. **#12** 动态经济与失败条件
 
@@ -149,7 +149,7 @@
 
 **为什么不"先做完功能再升级"**：视觉（shader/阴影）是最依赖新栈的一项，先做必返工；three 拖着不升会让后续每个视觉功能放大迁移 diff。
 
-**为什么移动端 cherry-pick 反而放在 Tailwind 4 之前**：这条是上一条的例外。"先升级再写"适用于从零写的样式；mobile-style 是现成的 Tailwind 3 代码且与基线同源，先合进来让升级工具连它一起转换，只做一次；先升 Tailwind 再合，23 个文件已被工具重写 class 名，cherry-pick 退化为手工重做。它的改动几乎全在样式层（见 3.2），所以"样式层等升级"的原则本身没破——破的是时机。
+**为什么移动端 cherry-pick 反而放在 Tailwind 4 之前**：这条是上一条的例外。"先升级再写"适用于从零写的样式；mobile-style 是现成的 Tailwind 3 代码且与基线同源，先合进来让升级工具连它一起转换，只做一次；先升 Tailwind 再合，23 个文件已被工具重写 class 名，取入退化为手工重做（阶段 2.5 实际只取入 3 个 Vue 文件，TopBar / DashboardFooter / GuideModal 留到阶段 4 在 Tailwind 4 上直接写）。它的改动几乎全在样式层（见 3.2），所以"样式层等升级"的原则本身没破——破的是时机。
 
 **例外通道**：#37 / #38 / #14 属于逻辑层，不受升级影响，等不及阶段 4 可提前插入阶段 1 之后做。
 
@@ -172,9 +172,9 @@ pnpm lint:fix         # 代码风格
 | 时机 | 动作 | 状态 |
 | --- | --- | --- |
 | 本次 | 修正 `PRD.md` 排行榜状态虚标（【部分已完成】→【未开始】）；`新手开发指南.md` 测试小节标注建设中、技术栈表改为引用 `package.json` | ✅ 已执行（2026-12-26） |
-| 本次修订 | `PRD.md` 第 60、86 行"移动端进行中"对本仓库而言是未开始，同属虚标，应改为【未开始】；阶段 2.5 合入后再回写真实进度 | 待办 |
+| 本次修订 | `PRD.md` 第 60、86 行"移动端进行中"对本仓库而言是未开始，同属虚标，应改为【未开始】；阶段 2.5 合入后再回写真实进度 | ✅ 已执行（2026-12-27）|
 | 阶段 1 | three/cannon 升级后核对 `新手开发指南.md`、`TD.md` 中的引擎与阴影 API 描述 | ✅ 已执行（2026-12-26） |
 | 阶段 2 | 更新 `新手开发指南.md` 构建章节（Vite 8、glsl 插件、legacy/partytown/死 loader/幽灵 TS 移除） | ✅ 已执行（2026-12-26） |
-| 阶段 2.5 | `PRD.md` 移动端状态回写为实际完成度 | 待办 |
+| 阶段 2.5 | `PRD.md` 移动端状态回写为实际完成度 | ✅ 已执行（2026-12-27）|
 | 阶段 3 | 更新 Tailwind 4 相关描述（CSS-first 配置方式变更） | 待办 |
 | 阶段 4 | 新玩法落地后回写 `PRD.md` 功能状态与 `TD.md` 设计实现情况 | 待办 |
