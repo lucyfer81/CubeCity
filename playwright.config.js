@@ -22,7 +22,7 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
-  reporter: process.env.CI ? 'github' : [['list'], ['html', { open: 'never' }]],
+  reporter: [[process.env.CI ? 'github' : 'list'], ['html', { open: 'never' }]],
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
     baseURL: 'http://localhost:3000',
@@ -38,9 +38,9 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
     {
-      /* 生产构建：验证 smoke 和旧存档恢复 */
+      /* 生产构建：验证 smoke、旧存档及技术栈基线 */
       name: 'preview-chromium',
-      testMatch: /(?:preview|legacy-save)\.spec\.js/,
+      testMatch: /(?:preview|legacy-save|tech-stack-baseline)\.spec\.js/,
       use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:4173' },
     },
   ],

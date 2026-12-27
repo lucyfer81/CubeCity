@@ -1,6 +1,7 @@
 {
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@12.31.0",
   "author": {
     "name": "Doinel Atanasiu",
     "email": "doinel1atanasiu@gmail.com",
@@ -10,6 +11,9 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/doinel1a/vite-three-js"
+  },
+  "engines": {
+    "node": "26.15.1"
   },
   "scripts": {
     "prepare": "husky",
@@ -36,20 +40,19 @@
     "three": "^0.188.0",
     "vite-plugin-glsl": "^1.6.4",
     "vue": "^3.5.48",
-    "vue-i18n": "^11.3.2"
+    "vue-i18n": "11.7.0"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^4.10.1",
-    "@commitlint/cli": "^20.5.3",
-    "@commitlint/config-conventional": "^20.5.3",
+    "@antfu/eslint-config": "10.0.0",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^22.20.8",
-    "eslint": "^9.39.5",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
     "husky": "^9.1.4",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "sass": "^1.109.0",
     "tailwindcss": "^4.3.5",
     "tweakpane": "^4.0.5",
     "vite": "^8.4.6"
