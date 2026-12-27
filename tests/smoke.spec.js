@@ -37,6 +37,16 @@ test('打开页面 → 建造建筑 → 刷新后存档恢复', async ({ page })
   await page.waitForLoadState('networkidle')
   await page.waitForTimeout(2000)
 
+  // ---- 桌面布局不回退（阶段 2.5）----
+  const asides = page.locator('aside')
+  await expect(asides).toHaveCount(4)
+  for (let i = 0; i < 4; i++)
+    await expect(asides.nth(i)).toBeVisible()
+  await expect(page.locator('div.fixed.bottom-24 > button')).toBeHidden()
+  await expect(page.locator('div.fixed.top-20 > button')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /Map|地图/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Guide|指南/ })).toBeVisible()
+
   // ---- 建造：走 Pinia action，绕开 3D raycast ----
   await placeBuilding(page)
   const placed = await getTile(page)

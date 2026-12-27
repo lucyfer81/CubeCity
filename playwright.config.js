@@ -9,7 +9,7 @@ import { defineConfig, devices } from '@playwright/test'
  */
 export default defineConfig({
   testDir: './tests',
-  timeout: 60 * 1000,
+  timeout: 120 * 1000,
   expect: {
     timeout: 5000,
     /* 截图基线允许 1% 像素差异，容忍抗锯齿/字体渲染抖动 */
