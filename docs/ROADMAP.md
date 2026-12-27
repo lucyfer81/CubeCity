@@ -175,7 +175,7 @@
 
 1. **#38 + 道路连通性**：拆路复检 + 建筑产出与邻路挂钩（bug 修复即玩法地基；规则先定再写，见 3.1）
 2. **#14 事件系统**：随机事件卡，与现有设施强耦合。设计时把现有 `outputFactor` 字段定为事件的统一作用点，给第 5 项的动态经济预留接口
-3. **移动端交互补完**：阶段 2.5 已合入侧栏/详情的双布局与浮动按钮抽屉；这里补 (a) `TopBar` / `DashboardFooter` / `GuideModal` 的移动端布局（参考 `git show 2ab2ad8:src/components/<文件>`，须保留桌面分支、i18n、音量滑块、地图入口），(b) hover 驱动的建筑预览/高亮改为两步点选，(c) `GameCanvas.vue` 的 `<canvas>` 加 `touch-action: none`（iOS 忽略 `user-scalable=no`），(d) `OrbitControls` 触摸手势与 UI 层冲突，(e) 是否自托管 Orbitron
+3. **移动端交互补完**：阶段 2.5 已合入侧栏/详情的双布局与浮动按钮抽屉；这里补 (a) `TopBar` / `DashboardFooter` / `GuideModal` 的移动端布局（参考 `git show 2ab2ad8:src/components/<文件>`，须保留桌面分支、i18n、音量滑块、地图入口），(b) hover 驱动的建筑预览/高亮改为两步点选，(c) `GameCanvas.vue` 的 `<canvas>` 加 `touch-action: none`（iOS 忽略 `user-scalable=no`），(d) `OrbitControls` 触摸手势与 UI 层冲突，(e) 自托管 Orbitron（已于 2026-12-27 部署时提前完成：Orbitron v35 latin woff2 约 12KB 自托管至 `/fonts/`，`index.html` 移除 Google Fonts 并 preload；ZCOOL 黄油体经查全项目无引用，直接移除；防回归见 `tests/fonts-check.spec.js`）
 4. **视觉三件套**：Bloom 后期处理链（当前最大空白，卡通风格提升最明显）→ 昼夜循环（`gameDay` 接太阳角度）→ #25 风电样条线。Bloom 两个已知坑：renderer 用了 `alpha: true` + `setClearColor(0)` 透明背景，`EffectComposer` 默认 render target 不保留 alpha，需自建带 alpha 的 `WebGLRenderTarget`；5 个自定义 shader 都 `#include <tonemapping_fragment>` / `<colorspace_fragment>`，接入后期链后须交给 `OutputPass`，否则双重 tone mapping
 5. **#12** 动态经济与失败条件
 
