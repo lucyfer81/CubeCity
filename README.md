@@ -47,7 +47,7 @@ Welcome to CubeCity! This is a cartoon-style 2.5D city simulation game where you
 *   **核心渲染:** [Three.js](https://threejs.org/)
 *   **前端框架:** [Vue 3](https://vuejs.org/)
 *   **构建工具:** [Vite](https://vitejs.dev/)
-*   **UI & 样式:** [Tailwind CSS](https://tailwindcss.com/) & SCSS
+*   **UI & 样式:** [Tailwind CSS](https://tailwindcss.com/) 与原生 CSS
 *   **状态管理:** [Pinia](https://pinia.vuejs.org/)
 *   **事件总线:** [mitt](https://github.com/developit/mitt)
 

@@ -45,7 +45,7 @@ The game revolves around four main operation modes, allowing you to easily manag
 *   **Core Rendering:** [Three.js](https://threejs.org/)
 *   **Frontend Framework:** [Vue 3](https://vuejs.org/)
 *   **Build Tool:** [Vite](https://vitejs.dev/)
-*   **UI & Styles:** [Tailwind CSS](https://tailwindcss.com/) & SCSS
+*   **UI & Styles:** [Tailwind CSS](https://tailwindcss.com/) and native CSS
 *   **State Management:** [Pinia](https://pinia.vuejs.org/)
 *   **Event Bus:** [mitt](https://github.com/developit/mitt)
 
