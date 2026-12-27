@@ -18,7 +18,7 @@
 
 | 依赖 | 初始锁定 | 最新（2026-12） | 说明 |
 | --- | --- | --- | --- |
-| `cannon` | 0.6.2 | **已废弃** | 唯一废弃级：原版 2015 年起无维护。迁移到社区 fork `cannon-es@0.20`（API 兼容，含 `text-mesh.js` 用到的 `ConeTwistConstraint`），不选 `rapier`（API 完全不同，本项目物理用量极小不值得）。注意 cannon-es 是 **ESM-only、无 default export**，`import CANNON from 'cannon'` 须改为 `import * as CANNON from 'cannon-es'`。使用点：`src/js/world/physics-world.js`、`text-mesh.js` |
+| `cannon` | 0.6.2 | **已废弃** | 唯一废弃级：原版 2015 年起无维护。迁移到社区 fork `cannon-es@0.20`（API 兼容，含 `text-mesh.js` 用到的 `ConeTwistConstraint`），不选 `rapier`（API 完全不同，本项目物理用量极小不值得）。注意 cannon-es 有 CJS 入口（`dist/cannon-es.cjs.js`），但 ESM 入口**无 default export**，`import CANNON from 'cannon'` 须改为 `import * as CANNON from 'cannon-es'`（命名空间导入）。使用点：`src/js/world/physics-world.js`、`text-mesh.js` |
 | `vite` | 5.4.11 | 8.4.6 | 落后 3 个大版本；Vite 8 已以 Rolldown 为默认、依赖中不再有 esbuild/rollup，要求 Node ≥20.19。连带 `@vitejs/plugin-vue` 5→6、`@vitejs/plugin-legacy` 5→8、**`vite-plugin-glsl` 1.3.1→1.6.4**（锁定版 peer 只声明到 `^6`，1.6.4 已放开为 `>= 3.x`；5 个自定义 shader 的 `#include` 解析依赖它） |
 | `tailwindcss` | 3.4.17 | 4.3.5 | v4 架构重写（CSS-first + `@tailwindcss/vite`），可删 `tailwind.config.cjs` 与 postcss 链中的 `tailwindcss/nesting`、`autoprefixer` |
 | `pinia` | 3.0.3 | 4.1.1 | 落后 1 个大版本 |
@@ -52,7 +52,7 @@
 
 | # | 问题 | 代码证据 | 修复成本 |
 | --- | --- | --- | --- |
-| #37 | 建造侧栏价格标签用了电力图标 | `BuildingSidebar.vue:97` 显示 `cost` 却硬编码 `⚡`（应为 `💰`；`BuildingDetail.vue` 映射正确，仅侧栏有问题） | 一行 |
+| #37 | 建造侧栏价格标签用了电力图标 | `BuildingSidebar.vue:97` 显示 `cost` 却硬编码 `⚡`（应为 `💰`；`BuildingDetail.vue` 映射正确，仅侧栏有问题） | 一行；✅ 阶段 1 已修（见 §5），防回归见 `tests/phase1.spec.js` |
 | #38 | 拆除道路后建筑失邻仍正常运转 | `interactor/utils.js:13` `canPlaceBuilding` 建造时校验邻路（风电/公园豁免，`handlers.js:47` 文案佐证），但 `confirmDemolish`（`handlers.js:207`）无联动复检 | 中等，涉及规则设计；**动代码前须先定规则**：拆路后邻建筑是停产、降级还是宽限警告（产品决策） |
 
 注：#38 本质是"半成品规则"，修复它 = 打通"道路连通性"玩法地基，可与新玩法一次完成。
@@ -79,7 +79,7 @@
 | --- | --- | --- |
 | 游戏逻辑层 | `src/stores/`、`src/hooks/`、`src/js/tools/interactor/` | 玩法规则可以先设计；本路线将实现放在依赖收尾后，避免同时改状态行为与运行时 |
 | 构建层 | `vite.config.js`、插件、lockfile | 升级独立于业务代码 |
-| 样式层 | `src/components/*.vue`、Tailwind 配置 | 移动端适配与 Tailwind 4 迁移都重写样式，**强耦合**。项目命中 Tailwind 4 改名/改值的类共 133 处（`rounded` 72、`shadow` 38、`blur` 8、`ring` 4、`outline-none` 2…），升级工具会重写这些文件——所以 **mobile-style 的 cherry-pick 必须在 Tailwind 4 之前进来**；先升再合，23 个文件大面积冲突 |
+| 样式层 | `src/components/*.vue`、Tailwind 配置 | 移动端适配与 Tailwind 4 迁移都重写样式，**强耦合**。项目命中 Tailwind 4 改名/改值的类共 133 处（`rounded` 72、`shadow` 38、`blur` 8、`ring` 4、`outline-none` 2…），升级工具会重写这些文件——所以 **mobile-style 必须在 Tailwind 4 之前按文件提前取入**（实际用 `git checkout <sha> -- <path>`，非 `git cherry-pick`，见 §5 阶段 2.5）；先升再合，23 个文件大面积冲突 |
 | 渲染层 | `src/js/renderer.js`、`src/js/world/environment.js`、`src/shaders/` | 样条线/昼夜/Bloom 应写在新 three 上，**强耦合** |
 | 状态层 | `src/stores/useGameState.js` | Pinia 3→4 在阶段 3.5 保持现有 store 结构和存档格式；#19 分层留到阶段 5 |
 
@@ -109,7 +109,7 @@
 ### 阶段 1：低风险升级 + 顺手修复（1 天）
 
 - **#37**：`BuildingSidebar.vue:97` `⚡` → `💰`（一行）
-- `cannon` → `cannon-es`（API 兼容，但为 ESM-only：`import CANNON from 'cannon'` 改 `import * as CANNON from 'cannon-es'`，否则 dev 模式报 "does not provide an export named 'default'"）
+- `cannon` → `cannon-es`（API 兼容；cannon-es 有 CJS 入口，但 ESM 无 default export：`import CANNON from 'cannon'` 改 `import * as CANNON from 'cannon-es'` 命名空间导入，否则 dev 模式报 "does not provide an export named 'default'"）
 - `three` 0.172 → 0.188：改动集中在 `renderer.js` / `environment.js`，顺带把 `PCFSoftShadowMap` 换成新版 `PCFShadowMap`（阴影质量亦提升）；`road.js` 深度导入改 `THREE.MathUtils.DEG2RAD`；`examples/jsm` 与 `addons` 两种 addons 路径统一为 `three/addons`
 - 每项独立 commit，每步跑阶段 0 的 smoke（含 warn 断言与截图）
 
@@ -122,10 +122,10 @@
 
 ### 阶段 2.5：合入移动端布局骨架（半天，须在 Tailwind 4 之前）
 
-- 不用 `cherry-pick`，用 `git checkout 2ab2ad8 -- <path>` 精确取入 `AppLayout.vue`、`BuildingSidebar.vue`、`BuildingDetails.vue` + `app.webmanifest` + `interactor/utils.js`；`index.html` 只取 viewport 禁缩放与 meta 文案（保留 Google Fonts），`global.css` 只取 `-webkit-tap-highlight-color` 与 `-webkit-overflow-scrolling`
+- 不用 `cherry-pick`，用 `git checkout 2ab2ad8 -- <path>` 精确取入 `AppLayout.vue`、`BuildingSidebar.vue`、`BuildingDetails.vue` + `app.webmanifest` + `interactor/utils.js`；`index.html` 只取 viewport 禁缩放与 meta 文案（当时按计划保留 Google Fonts；字体自托管是后来在 92cc9d8 提前完成的，见阶段 4 第 3 项），`global.css` 只取 `-webkit-tap-highlight-color` 与 `-webkit-overflow-scrolling`
 - 不进：`TopBar` / `DashboardFooter` / `GuideModal`（替换式重写）、`App.vue` / `useGameState.js`、`AudioManager.vue` / `resources.js`（uniapp）、`2ab2ad8` 全部 js（画质降级）、两个 lockfile
 - 桌面零回退由 `tests/mobile-layout.spec.js` 源码约束 + smoke 追加的桌面布局断言 + 截图基线不变钉住；移动端 390×844 有视口测试
-- TopBar / 底栏 / 指南弹窗的移动端布局、两步点选交互、canvas 的 `touch-action: none`、字体自托管，留到阶段 4 第 3 项
+- TopBar / 底栏 / 指南弹窗的移动端布局、两步点选交互、canvas 的 `touch-action: none`，留到阶段 4 第 3 项（其中的字体自托管已于 92cc9d8 提前完成，其余仍待阶段 4）
 
 ### 阶段 3：样式层升级（1 天）
 
@@ -169,7 +169,7 @@
 | Commitlint 21 / vue-i18n 11.6 | Commitlint 20.5.3 和 vue-i18n 11.3.2 保留 Node 20.19 支持；新版分别要求 Node ≥22.12 / ≥22。 |
 | `@types/node` 26 | 保留 registry 中最新的 22.x（22.20.8），对齐 CI。 |
 
-**收尾验证**：在 CI 同大版本 Node 22.24.0、pnpm 10.33.2 上，从无 `node_modules` 状态通过 `pnpm install --frozen-lockfile --strict-peer-dependencies`；`pnpm lint` 为 0 错误、11 条 JSDoc 警告；`CI=1 pnpm test` 22 项全通过（含生产构建和预览、旧存档恢复、新存档刷新、移动端和截图）。另外在 Node 20.19.0 验证了 lint、build 和 Commitlint，未提高文档中的 Node 支持底线。
+**收尾验证**：在 CI 同大版本 Node 22.24.0、pnpm 10.33.2 上，从无 `node_modules` 状态通过 `pnpm install --frozen-lockfile --strict-peer-dependencies`；`pnpm lint` 为 0 错误、11 条 JSDoc 警告；`CI=1 pnpm test` 22 项全通过（含生产构建和预览、旧存档恢复、新存档刷新、移动端和截图）——22 项是阶段 3.5 当时的用例数；字体自托管 92cc9d8 新增 `tests/fonts-check.spec.js` 后为 23 项，修订核查时已在同版本 Node/pnpm 全量复跑通过。另外在 Node 20.19.0 验证了 lint、build 和 Commitlint，未提高文档中的 Node 支持底线。
 
 ### 阶段 4：玩法开发（按序）
 
@@ -189,7 +189,7 @@
 
 **为什么不"先做完功能再升级"**：视觉（shader/阴影）是最依赖新栈的一项，先做必返工；three 拖着不升会让后续每个视觉功能放大迁移 diff。
 
-**为什么移动端 cherry-pick 反而放在 Tailwind 4 之前**：这条是上一条的例外。"先升级再写"适用于从零写的样式；mobile-style 是现成的 Tailwind 3 代码且与基线同源，先合进来让升级工具连它一起转换，只做一次；先升 Tailwind 再合，23 个文件已被工具重写 class 名，取入退化为手工重做（阶段 2.5 实际只取入 3 个 Vue 文件，TopBar / DashboardFooter / GuideModal 留到阶段 4 在 Tailwind 4 上直接写）。它的改动几乎全在样式层（见 3.2），所以"样式层等升级"的原则本身没破——破的是时机。
+**为什么移动端样式反而要在 Tailwind 4 之前按文件提前取入（非 cherry-pick）**：这条是上一条的例外。"先升级再写"适用于从零写的样式；mobile-style 是现成的 Tailwind 3 代码且与基线同源，先合进来让升级工具连它一起转换，只做一次；先升 Tailwind 再合，23 个文件已被工具重写 class 名，取入退化为手工重做（阶段 2.5 实际只取入 3 个 Vue 文件，TopBar / DashboardFooter / GuideModal 留到阶段 4 在 Tailwind 4 上直接写）。它的改动几乎全在样式层（见 3.2），所以"样式层等升级"的原则本身没破——破的是时机。
 
 **玩法规则可以先定**：阶段 3.5 期间可以先确认 #38 的断路判定和后果，但不把玩法实现混入升级提交。
 

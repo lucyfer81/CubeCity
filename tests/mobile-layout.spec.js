@@ -40,7 +40,6 @@ test('布局文件保留桌面分支，#37 覆盖移动端卡片，触屏声明�
 
   const html = read('index.html')
   expect(html).toMatch(/name="viewport" content="[^"]*user-scalable=no/)
-  expect(html).toContain('fonts.googleapis.com')
   const css = read('src/css/global.css')
   expect(css).toContain('-webkit-tap-highlight-color: transparent')
   expect(css).not.toMatch(/^\.industrial-panel \{/m)
