@@ -6,15 +6,17 @@
 
 ## 1. 背景与结论
 
-上游项目 2025-10 之后停止代码维护，技术栈落后约 14 个月。本路线图基于对依赖版本、上游 39 个 issue 的逐一核查，以及本仓库代码验证，给出**按层穿插**的执行顺序：既不"先全部升级再开发"，也不"先做完功能再升级"。
+上游项目 2025-10 之后停止代码维护，制定本路线图时距停更已约 14 个月。本路线图基于依赖版本、上游 39 个 issue 和本仓库代码的核查。现已完成阶段 0～3（含 2.5）：回归安全网、渲染与构建升级、移动端布局骨架和 Tailwind 4 迁移均已落地。
 
-**核心原则：待办分属不同层，逻辑层的活儿随时可做，样式/渲染层的活儿必须等对应升级完成后再做，否则双倍返工。**
+**依赖已分批收尾（阶段 3.5）；下一步是阶段 4 的玩法开发。阶段 5 的内部重构不阻塞玩法。**
 
-## 2. 技术栈现状盘点
+## 2. 技术栈初始盘点
+
+以下为路线图制定时的记录，不代表当前锁定版本；当前依赖以 `package.json` / `pnpm-lock.yaml` 为准，剩余升级见阶段 3.5。
 
 ### 2.1 需要升级的依赖
 
-| 依赖 | 当前（锁定） | 最新（2026-12） | 说明 |
+| 依赖 | 初始锁定 | 最新（2026-12） | 说明 |
 | --- | --- | --- | --- |
 | `cannon` | 0.6.2 | **已废弃** | 唯一废弃级：原版 2015 年起无维护。迁移到社区 fork `cannon-es@0.20`（API 兼容，含 `text-mesh.js` 用到的 `ConeTwistConstraint`），不选 `rapier`（API 完全不同，本项目物理用量极小不值得）。注意 cannon-es 是 **ESM-only、无 default export**，`import CANNON from 'cannon'` 须改为 `import * as CANNON from 'cannon-es'`。使用点：`src/js/world/physics-world.js`、`text-mesh.js` |
 | `vite` | 5.4.11 | 8.4.6 | 落后 3 个大版本；Vite 8 已以 Rolldown 为默认、依赖中不再有 esbuild/rollup，要求 Node ≥20.19。连带 `@vitejs/plugin-vue` 5→6、`@vitejs/plugin-legacy` 5→8、**`vite-plugin-glsl` 1.3.1→1.6.4**（锁定版 peer 只声明到 `^6`，1.6.4 已放开为 `>= 3.x`；5 个自定义 shader 的 `#include` 解析依赖它） |
@@ -75,22 +77,23 @@
 
 | 层 | 涉及目录 | 与升级的关系 |
 | --- | --- | --- |
-| 游戏逻辑层 | `src/stores/`、`src/hooks/`、`src/js/tools/interactor/` | 纯 JS，**不受**框架版本影响，随时可做 |
+| 游戏逻辑层 | `src/stores/`、`src/hooks/`、`src/js/tools/interactor/` | 玩法规则可以先设计；本路线将实现放在依赖收尾后，避免同时改状态行为与运行时 |
 | 构建层 | `vite.config.js`、插件、lockfile | 升级独立于业务代码 |
 | 样式层 | `src/components/*.vue`、Tailwind 配置 | 移动端适配与 Tailwind 4 迁移都重写样式，**强耦合**。项目命中 Tailwind 4 改名/改值的类共 133 处（`rounded` 72、`shadow` 38、`blur` 8、`ring` 4、`outline-none` 2…），升级工具会重写这些文件——所以 **mobile-style 的 cherry-pick 必须在 Tailwind 4 之前进来**；先升再合，23 个文件大面积冲突 |
 | 渲染层 | `src/js/renderer.js`、`src/js/world/environment.js`、`src/shaders/` | 样条线/昼夜/Bloom 应写在新 three 上，**强耦合** |
-| 状态层 | `src/stores/useGameState.js` | pinia 分层（#19）与 pinia 3→4 升级相邻安排 |
+| 状态层 | `src/stores/useGameState.js` | Pinia 3→4 在阶段 3.5 保持现有 store 结构和存档格式；#19 分层留到阶段 5 |
 
 ## 5. 执行路线图
 
 ```
-阶段 0（半天）  建安全网
-阶段 1（1 天）  低风险升级 + 顺手 bug
-阶段 2（1-2 天）构建层升级
-阶段 2.5（半天）合入移动端 cherry-pick（须在 Tailwind 4 之前）
-阶段 3（1 天）  样式层升级（连同移动端样式一次转换）
-阶段 4（正餐）  玩法开发
-阶段 5（闲时）  内部优化
+阶段 0（已完成）  建安全网
+阶段 1（已完成）  低风险升级 + 顺手修 bug
+阶段 2（已完成）  构建层升级
+阶段 2.5（已完成）合入移动端布局骨架（在 Tailwind 4 之前）
+阶段 3（已完成）  样式层升级（连同移动端样式一次转换）
+阶段 3.5（已完成）依赖收尾与回归验证
+阶段 4（待办）    玩法开发
+阶段 5（待办）    内部优化，不阻塞玩法
 ```
 
 ### 阶段 0：建回归安全网（半天）
@@ -141,7 +144,34 @@
 - 浏览器底线：`.browserslistrc` 的 `firefox >= 114` 低于 v4 底线 128（v4 依赖 `@property`，Lightning CSS 无法降级），改为 `>= 128`；`safari` / `ios_saf >= 16.4` 已满足，移动端目标无需调整
 - 钉子：`tests/phase3.spec.js`（依赖与文件、`@theme` / `@theme inline` 结构、行高覆盖、已删类名、来源配置、dev 产物）；smoke 截图基线不变
 
-### 阶段 4：玩法开发（正餐，按序）
+### 阶段 3.5：依赖收尾与回归验证
+
+**范围**：更新仍在使用的直接依赖到经验证兼容的最新稳定版。执行时用 `pnpm outdated` 和 registry 元数据核对版本、Node 要求及 peer 依赖；`@types/node` 对齐 CI 的 Node 大版本。记录暂缓项及原因，不以 `outdated` 清零为验收条件；不改玩法、不拆 store、不主动改变存档格式。
+
+1. **运行时**：在升级前用当前版本生成一份旧存档样本，先加恢复测试并在升级前跑通。再升级 Vue 同大版本更新与 Pinia 3→4，核对 `@vue/devtools-api` 和 `pinia-plugin-persistedstate` 兼容性。验收旧存档经「继续」恢复，以及新存档写入后刷新恢复；保留现有 `gameState` 键、存档格式和 store 接口。
+2. **Playwright**：单独升级并安装其对应的 Chromium，跑 dev、生产预览和移动端回归。若 canvas 截图变化，先确认是可接受的浏览器渲染差异，再更新基线，不直接覆盖快照。
+3. **其余依赖**：Sass、ESLint / Antfu、Commitlint 分批升级，其他兼容更新按用途归组。先核对 ESLint 相关插件的 peer 和实际配置用法；按批跑相关检查，避免把全量格式重排混进升级。
+
+**验收**：各批次独立提交；收尾在 CI 同版本的 Node 上验证冻结锁文件安装、`pnpm lint` 和完整 `pnpm test`（含 `pnpm build` + 生产预览）。确认现有功能、旧存档与截图没有未经确认的回归后，进入阶段 4。
+
+**执行方式**：本节即执行清单，不另写逐命令计划。若发现必须改存档格式、提高 Node 支持底线或引入大范围代码迁移，只为受影响批次补短方案并先确认，不拖住其他独立批次。
+
+**实际执行（2026-12-27）**：
+
+- 运行时：升级前用 Pinia 3.0.3 实际生成 `tests/fixtures/game-state-pinia-3.txt`，先验证旧存档能经「继续」恢复；升到 Vue 3.5.48、Pinia 4.1.1、`pinia-plugin-persistedstate` 4.7.1 后在 dev 和生产预览重新验收，保留 `gameState` 键、格式和 store 接口。显式安装 Pinia 4 必需的 `@vue/devtools-api` 8.2.1；没有修改 `src/`。
+- Playwright 1.66.1（Chromium 161，revision 1260）独立验证 dev、生产预览及 390×844 移动端；原 canvas 截图基线通过，未更新快照。
+- 其余分批：Sass 1.109.0、ESLint 9.39.5、Commitlint 20.5.3、Prettier 3.10.3、GSAP 3.15.1、CountUp 2.10.1。移除 ESLint 配置未使用的 7 个直装插件/配置包和 Vite 默认 Oxc 构建未用的 Terser；保留 Antfu 自带的插件，不重排源文件。
+
+| 暂缓项 | 已验证版本与原因 |
+| --- | --- |
+| Sass 2.3.0 | 保留 1.109.0；Vite 8.4.6 的 `sass` peer 仍是 `^1.70.0`，2.x 虽能构建，但不符合声明。 |
+| ESLint 10 / Antfu 10 | 保留 9.39.5（9.x 已停止支持）/ 4.10.1。ESLint 10 将 Node 22 的最低补丁线从 22.12 提到 22.13；Antfu 10 的 Unicorn 依赖要求 Node 22。试升 Antfu 4.19 / 6.7 也会解析到要求 Node 22 的 Vitest 插件，产生 TypeScript peer 冲突及现有 lint 规则差异，暂不加覆盖或批量改源码。 |
+| Commitlint 21 / vue-i18n 11.6 | Commitlint 20.5.3 和 vue-i18n 11.3.2 保留 Node 20.19 支持；新版分别要求 Node ≥22.12 / ≥22。 |
+| `@types/node` 26 | 保留 registry 中最新的 22.x（22.20.8），对齐 CI。 |
+
+**收尾验证**：在 CI 同大版本 Node 22.24.0、pnpm 10.33.2 上，从无 `node_modules` 状态通过 `pnpm install --frozen-lockfile --strict-peer-dependencies`；`pnpm lint` 为 0 错误、11 条 JSDoc 警告；`CI=1 pnpm test` 22 项全通过（含生产构建和预览、旧存档恢复、新存档刷新、移动端和截图）。另外在 Node 20.19.0 验证了 lint、build 和 Commitlint，未提高文档中的 Node 支持底线。
+
+### 阶段 4：玩法开发（按序）
 
 1. **#38 + 道路连通性**：拆路复检 + 建筑产出与邻路挂钩（bug 修复即玩法地基；规则先定再写，见 3.1）
 2. **#14 事件系统**：随机事件卡，与现有设施强耦合。设计时把现有 `outputFactor` 字段定为事件的统一作用点，给第 5 项的动态经济预留接口
@@ -151,26 +181,25 @@
 
 ### 阶段 5：内部优化（闲时）
 
-- #19 pinia store 分层（与 pinia 3→4 升级同批；Pinia 4 必需 peer 为 `@vue/devtools-api ^8.2.1`，`pinia-plugin-persistedstate@4.4.1` peer 已是 `pinia >=3.0.0` 不用动）
-- sass 2.x（源码无 `@import`，`index.scss` 只用变量与嵌套，零风险）、Playwright、eslint 10 / @antfu config 10 小步跟进
+- **#19 Pinia store 分层**：与 Pinia 升级分开。等道路与事件落地、状态职责边界更清楚后，再按实际维护痛点决定如何拆；不作为阶段 4 的前置条件。
 
 ## 6. 决策依据
 
-**为什么不"先全升级再开发"**：纯升级 4-5 天无任何玩家可见价值，动力容易断；无测试网情况下大爆炸式升级排查面太大，拆成阶段 1/2/3 三个独立变更，坏了知道是谁的锅。
+**为什么现在先收尾再开发**：原先反对的是在缺少回归测试时把所有迁移一次做完。阶段 0～3 已分层落地，现在能用现有测试小批验证。先稳定 Pinia 与存档行为，再改道路、事件和经济，有利于区分依赖回归和玩法变更；工程工具若有不兼容项，可以记录并暂缓，不把追版本变成开工门槛。
 
 **为什么不"先做完功能再升级"**：视觉（shader/阴影）是最依赖新栈的一项，先做必返工；three 拖着不升会让后续每个视觉功能放大迁移 diff。
 
 **为什么移动端 cherry-pick 反而放在 Tailwind 4 之前**：这条是上一条的例外。"先升级再写"适用于从零写的样式；mobile-style 是现成的 Tailwind 3 代码且与基线同源，先合进来让升级工具连它一起转换，只做一次；先升 Tailwind 再合，23 个文件已被工具重写 class 名，取入退化为手工重做（阶段 2.5 实际只取入 3 个 Vue 文件，TopBar / DashboardFooter / GuideModal 留到阶段 4 在 Tailwind 4 上直接写）。它的改动几乎全在样式层（见 3.2），所以"样式层等升级"的原则本身没破——破的是时机。
 
-**例外通道**：#37 / #38 / #14 属于逻辑层，不受升级影响，等不及阶段 4 可提前插入阶段 1 之后做。
+**玩法规则可以先定**：阶段 3.5 期间可以先确认 #38 的断路判定和后果，但不把玩法实现混入升级提交。
 
 ## 7. 常用命令备忘
 
 ```bash
-pnpm install          # 安装依赖（postinstall 会跑 husky & playwright install）
+pnpm install          # 安装依赖（prepare 配置 Husky，postinstall 安装 Chromium）
 pnpm dev              # 本地开发（--host）
 pnpm build            # 构建
-npx playwright test   # smoke / 回归（阶段 0 落地后）
+pnpm test             # 回归测试，含生产构建与预览验证
 pnpm lint:fix         # 代码风格
 ```
 
@@ -188,4 +217,5 @@ pnpm lint:fix         # 代码风格
 | 阶段 2 | 更新 `新手开发指南.md` 构建章节（Vite 8、glsl 插件、legacy/partytown/死 loader/幽灵 TS 移除） | ✅ 已执行（2026-12-26） |
 | 阶段 2.5 | `PRD.md` 移动端状态回写为实际完成度 | ✅ 已执行（2026-12-27）|
 | 阶段 3 | 更新 Tailwind 4 相关描述（CSS-first 配置方式变更）：`新手开发指南.md` 技术栈表、`@apply` 示例补 `@reference`；本文件 §5 补实际执行记录 | ✅ 已执行（2026-12-27） |
+| 阶段 3.5 | §5 记录升级结果与暂缓项；`新手开发指南.md` 保留 Node 底线，补齐实际安装与测试命令 | ✅ 已执行（2026-12-27） |
 | 阶段 4 | 新玩法落地后回写 `PRD.md` 功能状态与 `TD.md` 设计实现情况 | 待办 |
