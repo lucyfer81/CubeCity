@@ -1,0 +1,11 @@
+minimumReleaseAgeExcludePrune: true
+# 仅豁免 2026-12-27 新发布的 Vue I18n 11.7.0 及其同批包；满 24 小时后可删除。
+minimumReleaseAgeExclude:
+  - '@intlify/core-base@11.7.0'
+  - '@intlify/devtools-types@11.7.0'
+  - '@intlify/message-compiler@11.7.0'
+  - '@intlify/shared@11.7.0'
+  - vue-i18n@11.7.0
+
+trustPolicy: no-downgrade
+shellEmulator: true

@@ -27,7 +27,8 @@ eventBus.on('toast:add', ({ message, type }) => {
     <transition-group name="toast-fade" tag="div">
       <div
         v-for="toast in toastQueue" :key="toast.id"
-        :class="`${toastClass(toast.type)} px-4 py-2 m-2 rounded-sm shadow-industrial transform transition-all duration-300 font-bold text-xs uppercase tracking-[0.05rem]`"
+        class="px-4 py-2 m-2 rounded-sm shadow-industrial transform transition-all duration-300 font-bold text-xs uppercase tracking-[0.05rem]"
+        :class="toastClass(toast.type)"
         @click="removeToast(toast.id)"
       >
         {{ toast.message }}
