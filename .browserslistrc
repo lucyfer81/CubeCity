@@ -1,6 +1,7 @@
-# 与 Vite 8 默认 build.target（baseline-widely-available，2026-01 基线）对齐
+# 与 Vite 8 默认 build.target（baseline-widely-available，2026-01 基线）对齐；
+# firefox 取 Tailwind 4 的底线 128（Vite 8 默认为 114，但 v4 依赖 Firefox 128 才支持的 @property）
 chrome >= 111
 edge >= 111
-firefox >= 114
+firefox >= 128
 safari >= 16.4
 ios_saf >= 16.4

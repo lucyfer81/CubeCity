@@ -10,12 +10,13 @@ function allDependencies() {
   return { ...pkg.dependencies, ...pkg.devDependencies }
 }
 
-test('构建不再包含 legacy 插件，浏览器底线与 Vite 8 默认目标一致', () => {
+test('构建不再包含 legacy 插件，浏览器底线对齐 Vite 8 默认目标', () => {
   expect(allDependencies()).not.toHaveProperty('@vitejs/plugin-legacy')
   expect(read('vite.config.js')).not.toMatch(/plugin-legacy|legacy\(/)
 
+  // Vite 8 默认 firefox 为 114，阶段 3 起 firefox 取 Tailwind 4 的底线 128（见 .browserslistrc）
   const browserslist = read('.browserslistrc')
-  for (const floor of ['chrome >= 111', 'edge >= 111', 'firefox >= 114', 'safari >= 16.4', 'ios_saf >= 16.4'])
+  for (const floor of ['chrome >= 111', 'edge >= 111', 'firefox >= 128', 'safari >= 16.4', 'ios_saf >= 16.4'])
     expect(browserslist).toContain(floor)
   expect(browserslist).not.toMatch(/last \d+ versions|>\s*0\.\d+%/)
 })
