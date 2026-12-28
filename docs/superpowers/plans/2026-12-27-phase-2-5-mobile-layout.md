@@ -46,7 +46,7 @@ TopBar / Footer / Guide 的移动端布局留阶段 4，参考 `git show 2ab2ad8
 
 ```bash
 git checkout -b chore/phase-2-5-mobile-layout main
-git fetch --no-tags https://github.com/wendao2004/CubeCity mobile-style
+git fetch --no-tags https://github.com/wendao2004/dotCity mobile-style
 git rev-parse FETCH_HEAD   # 期望 2ab2ad85925471caf6c54b5f18d11b3fc19bde8b
 git checkout 2ab2ad8 -- src/components/layout/AppLayout.vue src/components/BuildingSidebar.vue src/components/BuildingDetails.vue public/app.webmanifest src/js/tools/interactor/utils.js
 # mobile 复制了 #37 的 ⚡ 标价 bug 到新增卡片，两处改 💰
@@ -144,7 +144,7 @@ test.describe('移动端视口（390×844）', () => {
   test.setTimeout(90_000)
 
   test('侧栏隐藏 → 浮动按钮 → 抽屉选建筑 → 详情抽屉 → 逐层关闭', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('cubecity_first_visit', 'true'))
+    await page.addInitScript(() => localStorage.setItem('dotcity_first_visit', 'true'))
     await page.goto('/')
     await expect(page.locator('canvas').first()).toBeVisible()
     await page.waitForLoadState('networkidle')

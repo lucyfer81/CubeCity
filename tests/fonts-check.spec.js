@@ -22,7 +22,7 @@ test('Orbitron 本地加载，无 Google 字体请求', async ({ page }) => {
     res => new URL(res.url()).pathname === '/fonts/orbitron-latin.woff2',
   )
 
-  await page.addInitScript(() => localStorage.setItem('cubecity_first_visit', 'true'))
+  await page.addInitScript(() => localStorage.setItem('dotcity_first_visit', 'true'))
   await page.goto('/')
   await page.waitForLoadState('networkidle')
 

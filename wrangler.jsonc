@@ -1,10 +1,10 @@
 {
-  // CubeCity 纯静态资产 Worker：无服务端逻辑，游戏存档走 localStorage
+  // dotCity 纯静态资产 Worker：无服务端逻辑，游戏存档走 localStorage
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "cubecity",
+  "name": "dotcity",
   "compatibility_date": "2026-12-01",
   "routes": [
-    { "pattern": "cubecity.aizhi.app", "custom_domain": true }
+    { "pattern": "dotcity.aizhi.app", "custom_domain": true }
   ],
   "assets": {
     "directory": "./dist",

@@ -16,12 +16,22 @@ const { locale } = useI18n()
 // 内容切换状态
 const showQuickReference = ref(false)
 
-// localStorage 相关常量
-const FIRST_VISIT_KEY = 'cubecity_first_visit'
+// localStorage 相关常量（dotcity 为改名后的新 key；cubecity 为改名前的旧 key，用于老玩家存档迁移）
+const FIRST_VISIT_KEY = 'dotcity_first_visit'
+const LEGACY_FIRST_VISIT_KEY = 'cubecity_first_visit'
 
-// 检查是否首次访问
+// 检查是否首次访问（兼容改名前的旧 key，命中后迁移到新 key）
 function isFirstVisit() {
-  return !localStorage.getItem(FIRST_VISIT_KEY)
+  if (localStorage.getItem(FIRST_VISIT_KEY)) {
+    return false
+  }
+  const legacy = localStorage.getItem(LEGACY_FIRST_VISIT_KEY)
+  if (legacy !== null) {
+    localStorage.setItem(FIRST_VISIT_KEY, legacy)
+    localStorage.removeItem(LEGACY_FIRST_VISIT_KEY)
+    return false
+  }
+  return true
 }
 
 // 标记已访问
@@ -68,7 +78,7 @@ function toggleContent() {
       <!-- 标题栏 -->
       <div class="p-4 border-b border-gray-600 flex justify-between items-center">
         <h2 class="text-xl font-bold text-industrial-accent uppercase tracking-wide neon-text">
-          🏙️ {{ locale === 'zh' ? 'CubeCity 新手游玩指南' : 'CubeCity Beginner Guide' }}
+          🏙️ {{ locale === 'zh' ? 'dotCity 新手游玩指南' : 'dotCity Beginner Guide' }}
         </h2>
         <div class="flex items-center space-x-3">
           <!-- 切换按钮 -->
@@ -128,7 +138,7 @@ function toggleContent() {
               1. 🎮 {{ locale === 'zh' ? '游戏简介' : 'Game Introduction' }}
             </h3>
             <p class="text-sm leading-relaxed mb-3">
-              {{ locale === 'zh' ? 'CubeCity 是一款以城市建设为核心的模拟经营游戏。你将从一块空地起步，逐步建造住宅、商业、工业、环境等多种建筑，合理布局道路，管理金币与人口，打造属于你的理想城市。' : 'CubeCity is a city-building simulation game where you start from an empty plot and gradually construct residential, commercial, industrial, and environmental buildings.' }}
+              {{ locale === 'zh' ? 'dotCity 是一款以城市建设为核心的模拟经营游戏。你将从一块空地起步，逐步建造住宅、商业、工业、环境等多种建筑，合理布局道路，管理金币与人口，打造属于你的理想城市。' : 'dotCity is a city-building simulation game where you start from an empty plot and gradually construct residential, commercial, industrial, and environmental buildings.' }}
             </p>
             <div class="bg-gray-800/50 p-3 rounded-sm">
               <h4 class="text-sm font-bold text-industrial-yellow mb-2 uppercase">

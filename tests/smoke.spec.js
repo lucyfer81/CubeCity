@@ -25,7 +25,7 @@ test('打开页面 → 建造建筑 → 刷新后存档恢复', async ({ page })
   page.on('pageerror', onPageError)
 
   // 标记非首访，跳过新手引导弹窗，保证运行路径确定
-  await page.addInitScript(() => localStorage.setItem('cubecity_first_visit', 'true'))
+  await page.addInitScript(() => localStorage.setItem('dotcity_first_visit', 'true'))
 
   await page.goto('/')
 

@@ -18,7 +18,7 @@ test('生产构建：打开页面 → 建造建筑 → 刷新后存档恢复，�
   page.on('console', onConsole)
   page.on('pageerror', onPageError)
 
-  await page.addInitScript(() => localStorage.setItem('cubecity_first_visit', 'true'))
+  await page.addInitScript(() => localStorage.setItem('dotcity_first_visit', 'true'))
   await page.goto('/')
 
   const canvas = page.locator('canvas').first()

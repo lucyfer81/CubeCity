@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 const creditsSelector = 'header .resource-display .text-sm'
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('cubecity_first_visit', 'true'))
+  await page.addInitScript(() => localStorage.setItem('dotcity_first_visit', 'true'))
 })
 
 test('语言可双向切换，刷新后的首屏直接使用保存的语言', async ({ page }) => {

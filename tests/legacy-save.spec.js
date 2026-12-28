@@ -16,7 +16,7 @@ test('旧存档：从 gameState 读取并经「继续」恢复建筑和城市状
   page.on('pageerror', err => issues.push(`[pageerror] ${err.message}`))
 
   await page.addInitScript((save) => {
-    localStorage.setItem('cubecity_first_visit', 'true')
+    localStorage.setItem('dotcity_first_visit', 'true')
     localStorage.setItem('gameState', save)
   }, legacySave)
   await page.goto('/')

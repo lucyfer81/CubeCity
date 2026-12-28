@@ -51,7 +51,7 @@ test.describe('移动端视口（390×844）', () => {
   test.setTimeout(90_000)
 
   test('侧栏隐藏 → 浮动按钮 → 抽屉选建筑 → 详情抽屉 → 逐层关闭', async ({ page }) => {
-    await page.addInitScript(() => localStorage.setItem('cubecity_first_visit', 'true'))
+    await page.addInitScript(() => localStorage.setItem('dotcity_first_visit', 'true'))
     await page.goto('/')
     await expect(page.locator('canvas').first()).toBeVisible()
     await page.waitForLoadState('networkidle')

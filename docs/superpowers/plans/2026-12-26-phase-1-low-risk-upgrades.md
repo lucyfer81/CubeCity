@@ -61,7 +61,7 @@
 import { expect, test } from '@playwright/test'
 
 test('建造侧栏每张建筑卡片的价格图标为 💰', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('cubecity_first_visit', 'true'))
+  await page.addInitScript(() => localStorage.setItem('dotcity_first_visit', 'true'))
   await page.goto('/')
 
   const costs = page.locator('.building-card-industrial .text-industrial-yellow')
@@ -234,7 +234,7 @@ test('src 内 three 导入不使用 examples/jsm 或 src 深层路径', () => {
 test('相邻道路刷新后的旋转为 90 度且无页面错误', async ({ page }) => {
   const pageErrors = []
   page.on('pageerror', err => pageErrors.push(err.message))
-  await page.addInitScript(() => localStorage.setItem('cubecity_first_visit', 'true'))
+  await page.addInitScript(() => localStorage.setItem('dotcity_first_visit', 'true'))
   await page.goto('/')
   await page.waitForLoadState('networkidle')
 

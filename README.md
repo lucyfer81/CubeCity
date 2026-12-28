@@ -2,11 +2,11 @@
 
 [English README](./README.en.md)
 
-# 2.5D 卡通城市放置系统 (CubeCity)
+# 2.5D 卡通城市放置系统 (dotCity)
 
 > A lightweight 2.5D city-building simulation game based on Three.js and Vue.
 
-Welcome to CubeCity! This is a cartoon-style 2.5D city simulation game where you can build, manage, and expand your very own metropolis. Place buildings, lay down roads, and watch your city grow as you manage resources and expand your territory.
+Welcome to dotCity! This is a cartoon-style 2.5D city simulation game where you can build, manage, and expand your very own metropolis. Place buildings, lay down roads, and watch your city grow as you manage resources and expand your territory.
 
 ![Gameplay Demo](README/游玩时动图.gif)
 
