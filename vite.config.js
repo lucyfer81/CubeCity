@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import glsl from 'vite-plugin-glsl'
 
-import _config from './_config'
+import _config from './_config.js'
 
 const HOST = _config.server.host
 const PORT = _config.server.port

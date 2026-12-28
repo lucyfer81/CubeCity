@@ -13,13 +13,13 @@
     "url": "https://github.com/doinel1a/vite-three-js"
   },
   "engines": {
-    "node": "26.15.1"
+    "node": ">=26.13.0 <27"
   },
   "scripts": {
     "prepare": "husky",
     "postinstall": "playwright install chromium",
-    "clean:dist": "npx rimraf dist",
-    "clean:report": "npx rimraf playwright-report",
+    "clean:dist": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "clean:report": "node -e \"require('node:fs').rmSync('playwright-report', { recursive: true, force: true })\"",
     "test": "PW_DISABLE_TS_ESM=1 playwright test",
     "test:headed": "PW_DISABLE_TS_ESM=1 playwright test --headed",
     "lint": "eslint",
@@ -55,6 +55,7 @@
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "tweakpane": "^4.0.5",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "wrangler": "4.177.0"
   }
 }

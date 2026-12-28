@@ -63,7 +63,7 @@
 | --- | --- | --- |
 | #14 | 动态事件系统（经济危机、移民潮、能源短缺等） | 作者 roadmap 首位（TD.md） |
 | #12 | 动态经济 + 失败条件（连续负债/人口归零/污染爆表） | 同上 |
-| #35 + #31 | 移动端适配（呼声最高） | `wendao2004/CubeCity` 的 `mobile-style` 分支**基于 `0191f51`、与本仓库基线完全同源**，仅多 3 个 commit（2026-05-09）、23 个文件；改动几乎全在 `TopBar` / `BuildingSidebar` / `DashboardFooter` / `GuideModal` / `AppLayout.vue` 与 `global.css`，js 仅微调。**逐文件核查后只有 `AppLayout` / `BuildingSidebar` / `BuildingDetails` 做了真正的 `md:` 双布局，可整文件取入**；`TopBar` / `DashboardFooter` / `GuideModal` 是替换式重写（0 个 `md:`，TopBar 丢 i18n、音量滑块、地图入口），`AudioManager.vue` / `resources.js` 是 uniapp 桥接，`2ab2ad8` 全部是画质降级，均不可直接进。见 `docs/superpowers/plans/2026-12-27-phase-2-5-mobile-layout.md` |
+| #35 + #31 | 移动端适配（呼声最高） | `wendao2004/dotCity` 的 `mobile-style` 分支**基于 `0191f51`、与本仓库基线完全同源**，仅多 3 个 commit（2026-05-09）、23 个文件；改动几乎全在 `TopBar` / `BuildingSidebar` / `DashboardFooter` / `GuideModal` / `AppLayout.vue` 与 `global.css`，js 仅微调。**逐文件核查后只有 `AppLayout` / `BuildingSidebar` / `BuildingDetails` 做了真正的 `md:` 双布局，可整文件取入**；`TopBar` / `DashboardFooter` / `GuideModal` 是替换式重写（0 个 `md:`，TopBar 丢 i18n、音量滑块、地图入口），`AudioManager.vue` / `resources.js` 是 uniapp 桥接，`2ab2ad8` 全部是画质降级，均不可直接进。见 `docs/superpowers/plans/2026-12-27-phase-2-5-mobile-layout.md` |
 | #25 | 风电样条线特效 | 纯视觉增强，项目已有 shader 基础（`src/shaders/`） |
 | #19 | Pinia store 分层重构 | 内部工程优化，非用户价值 |
 
@@ -178,7 +178,7 @@
 
 | 范围 | 实施版本与说明 |
 | --- | --- |
-| 运行环境 | Node.js 26.15.1 LTS（`.nvmrc`）、`@types/node` 26.6.12、pnpm 12.31.0（`packageManager`） |
+| 运行环境 | 当时使用 Node.js 26.15.1 LTS（`.nvmrc`）、`@types/node` 26.6.12、pnpm 12.31.0（`packageManager`） |
 | GitHub Actions | checkout 7.0.1、setup-node 7.2.0、pnpm/action-setup 6.1.1、upload-artifact 7.0.2 |
 | 应用与样式 | vue-i18n 11.7.0；移除 Sass，两份样式按原顺序迁为原生 CSS |
 | 工程检查 | ESLint 10.17.0、Antfu 10.0.0、Commitlint CLI / Conventional 配置 21.3.0。TypeScript 6.0.3 只用于间接 peer，不引入为应用直接依赖 |
@@ -187,9 +187,11 @@ Vue、Pinia、持久化插件、Three.js、Vite、Tailwind CSS、Playwright 等�
 
 **本地验证（2026-12-27）**：在上述 Node/pnpm 版本下，从无 `node_modules` 状态通过冻结安装和严格 peer 检查，复跑锁文件未变；在空浏览器目录成功下载 Chromium v1260。`pnpm lint` 为 0 错误、11 条原有 JSDoc 警告，`pnpm build` 通过。`CI=1 pnpm test` **27 项全部通过**，原 23 项不变且未更新截图；新增 4 项分别覆盖 dev 和生产预览中的首屏语言、切换和刷新，以及面板、按钮和滚动条样式。新增测试在 Sass 迁移前后均通过。Husky `commit-msg` 放行规范提交、拒绝不规范提交。
 
-**云端验证（2026-12-27）**：[正式 CI](https://github.com/lucyfer81/CubeCity/actions/runs/52079815948) 在 `ubuntu-latest`、Node 26.15.1、pnpm 12.31.0 上通过严格冻结安装、lint、Chromium 安装和全部 27 项回归，并成功写入 pnpm store 缓存；成功时跳过失败产物上传。[独立失败演练](https://github.com/lucyfer81/CubeCity/actions/runs/52079982396) 的 Playwright 步骤按预期失败，上传步骤成功；下载后核实了 HTML 报告和重试 trace。临时演练分支未合并。
+**云端验证（2026-12-27）**：[正式 CI](https://github.com/lucyfer81/dotCity/actions/runs/52079815948) 在 `ubuntu-latest`、Node 26.15.1、pnpm 12.31.0 上通过严格冻结安装、lint、Chromium 安装和全部 27 项回归，并成功写入 pnpm store 缓存；成功时跳过失败产物上传。[独立失败演练](https://github.com/lucyfer81/dotCity/actions/runs/52079982396) 的 Playwright 步骤按预期失败，上传步骤成功；下载后核实了 HTML 报告和重试 trace。临时演练分支未合并。
 
 **通过状态：本地和云端均已通过。** 基线分支合并后可进入阶段 4。
+
+**后续调整（2026-12-27）**：为与本机运行环境对齐，当前 Node 支持范围改为 `>=26.13.0 <27`，`.nvmrc` 和 CI 基线改为 26.13.0。Node 26.13.0 本地运行 lint 和完整 27 项回归通过；Node 26.15.1 的上述本地及云端结果保留为历史记录。CI 通过 `.nvmrc` 读取新基线，云端结果需在后续工作流运行后确认。
 
 ### 阶段 4：玩法开发（按序）
 

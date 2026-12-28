@@ -9,3 +9,8 @@ minimumReleaseAgeExclude:
 
 trustPolicy: no-downgrade
 shellEmulator: true
+
+# Wrangler 的平台二进制安装和版本验证脚本，仅允许锁定版本。
+allowBuilds:
+  esbuild@0.28.2: true
+  workerd@1.20261217.1: true
